@@ -1,7 +1,7 @@
 {
-  "name": "Pontual — mapa de aplicações",
+  "name": "Pontual — seu tratamento em dia",
   "short_name": "Pontual",
-  "description": "Registre onde você aplicou e nunca mais repita o mesmo ponto.",
+  "description": "Rodízio das aplicações, lembretes e a evolução do seu peso.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./",
@@ -11,16 +11,49 @@
   "background_color": "#E9ECE4",
   "theme_color": "#E9ECE4",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
     {
       "name": "Registrar aplicação",
       "short_name": "Registrar",
       "url": "./?acao=registrar",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Registrar peso",
+      "short_name": "Peso",
+      "url": "./?acao=pesar",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

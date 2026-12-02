@@ -51,7 +51,7 @@ window.PONTUAL_NUVEM = {
   --card-2:#FFFFFF;
   --ink:#161A2B;
   --ink-2:#3D4356;
-  --muted:#787F8E;
+  --muted:#636A7A;
   --rule:rgba(22,26,43,.13);
   --rule-2:rgba(22,26,43,.30);
   --violet:#3B2CC4;
@@ -507,6 +507,88 @@ body.curtain #fview,html[data-locked="1"] #fview{visibility:hidden}
 .perda .pl3{font-size:13px;color:var(--ink-2)}
 .perda .pl3.ok{color:var(--green);font-weight:700}
 
+/* ---------- peso na tela Hoje ---------- */
+.pesohome{padding:16px 15px 15px}
+.ph-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ph-kg{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:40px;letter-spacing:-.04em;line-height:1}
+.ph-kg span{font-size:15px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:4px}
+.ph-sub{font-size:12px;color:var(--muted);margin-top:7px}
+.ph-lost{text-align:right;min-width:0}
+.ph-lost b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
+.ph-lost b.small{font-size:16px;letter-spacing:-.01em}
+.ph-lost.dn b{color:var(--green)}
+.ph-lost small{display:block;font-size:11.5px;color:var(--muted);margin-top:5px}
+.ph-sw{position:relative;margin:14px 0 10px}
+.ph-spark{display:block;width:100%;height:54px}
+.ph-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--mark);border:2px solid var(--violet);transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(var(--violet-rgb),.18)}
+.ph-bar{height:8px;border-radius:99px;background:var(--rule-2);overflow:hidden;margin:4px 0 7px}
+.ph-bar i{display:block;height:100%;border-radius:99px;background:var(--violet);transition:width .6s cubic-bezier(.22,1,.3,1)}
+.ph-bar i.ok{background:var(--green)}
+.ph-goalrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2)}
+.ph-goalrow b{color:var(--ink)}
+.ph-goalrow .mono{font-size:11px;color:var(--muted)}
+.ph-goalrow.ok{color:var(--green);font-weight:700}
+.ph-nudge{margin-top:12px;font-size:13px;line-height:1.4;padding:10px 12px;border-radius:10px;background:rgba(var(--violet-rgb),.1);color:var(--ink)}
+.ph-act{margin-top:14px}
+.ph-empty b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:19px;letter-spacing:-.02em;margin-bottom:5px}
+.ph-empty p{font-size:13px;color:var(--ink-2);margin:0 0 14px;line-height:1.45}
+/* pesagem rápida */
+.wstep{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 6px}
+.wstep>button{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);font-size:28px;font-weight:600;line-height:1;cursor:pointer}
+.wstep>button:active{background:var(--tap)}
+.wbox{display:flex;align-items:baseline;gap:6px}
+.wbox input{width:138px;text-align:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.03em;min-height:64px;padding:6px 8px}
+.wbox span{font-size:15px;color:var(--muted);font-weight:700}
+.wdiff{text-align:center;font-size:13px;color:var(--muted);min-height:19px}
+.wdiff.dn{color:var(--green);font-weight:700}
+/* marcos */
+.cele{text-align:center;padding:4px 0 2px}
+.cele .eyebrow{margin-top:4px}
+.cele-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:58px;letter-spacing:-.045em;line-height:1;color:var(--green);margin:12px 0 10px;animation:celePop .55s cubic-bezier(.2,1.6,.4,1)}
+.cele-big.ink{color:var(--ink)}
+.cele h2{margin-bottom:6px}
+.cele .sub{max-width:34ch;margin-left:auto;margin-right:auto}
+@keyframes celePop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.cele-big{animation:none}.ph-bar i{transition:none}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+
+/* ---------- rodada da auditoria ---------- */
+#pesoSec.first{margin-top:20px}
+.ph-trend{font-size:12.5px;color:var(--ink-2);margin-top:10px;line-height:1.45}
+.ph-trend b{color:var(--ink)}
+.ph-trend.alerta{color:var(--warn);margin-top:6px}
+.ph-nudge .linkbtn{padding:0;font-size:inherit;margin-left:2px}
+.cblock{margin-top:4px}
+.rchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.rchip{position:relative;border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);border-radius:999px;padding:5px 11px;font:600 12px 'Archivo',sans-serif;cursor:pointer;min-height:32px}
+.rchip::after{content:"";position:absolute;left:-2px;right:-2px;top:-6px;bottom:-6px}
+.rchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.doseleg{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin:2px 0 0}
+.doseleg i{display:block;width:16px;height:0;border-top:2px dotted var(--muted)}
+.sdrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule)}
+.sdd{flex:0 0 88px}
+.sdd b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;letter-spacing:-.01em}
+.sdd small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sdf{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.sdf span{font-size:12.5px;padding:4px 9px;border-radius:99px;background:var(--paper-2);border:1px solid var(--rule)}
+.sdf span.none{background:none;border:0;color:var(--muted);padding:4px 0}
+.stdots{display:flex;gap:6px;margin:2px 0 14px}
+.stdots i{display:block;width:26px;height:4px;border-radius:99px;background:var(--rule-2)}
+.stdots i.on{background:var(--violet)}
+.stwelcome{text-align:center;padding-top:6px}
+.stwelcome svg{display:block;margin:0 auto 12px}
+/* contraste: rótulo do bloco de perda e chip violeta selecionado no tema escuro */
+.perda .eyebrow{color:var(--ink-2)}
+html[data-theme="dark"] .chip.v[aria-pressed="true"]{color:#0F1220}
+/* alvos de toque (mínimo de 44 px de área tocável) */
+.icon-btn{width:44px;height:44px}
+.btn-sm{min-height:44px}
+.mhist{min-height:44px}
+.linkbtn{position:relative}
+.linkbtn::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.chip{position:relative;min-height:40px}
+.chip::after{content:"";position:absolute;left:0;right:0;top:-2px;bottom:-2px}
+
 /* ---------- tabs ---------- */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;
   background:color-mix(in srgb,var(--paper) 90%,transparent);
@@ -547,8 +629,8 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
         <circle cx="21" cy="21" r="3.4" fill="var(--mark)"/>
       </svg>
       <div>
-        <b>Pontual</b><br>
-        <span>mapa de aplicações</span>
+        <b role="heading" aria-level="1">Pontual</b><br>
+        <span>seu tratamento em dia</span>
       </div>
     </div>
     <div class="subhead">
@@ -574,7 +656,7 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" role="main">
 
   <!-- ======================= HOJE ======================= -->
   <section id="view-hoje">
@@ -616,6 +698,11 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
           <path d="M12 5v14M5 12h14"/></svg>
         Registrar aplicação
       </button>
+    </div>
+
+    <div class="section" id="pesoSec">
+      <div class="section-h"><div class="eyebrow">Seu peso</div><div class="line"></div><button class="linkbtn" type="button" data-nav="medidas">Ver evolução</button></div>
+      <div class="card pesohome" id="pesoHome"></div>
     </div>
 
     <div class="section" id="tourSec" hidden>
@@ -722,6 +809,11 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
         <p class="note" id="feelNote" style="margin:10px 0 0"></p></div>
     </div>
 
+    <div class="section" id="sdSec" hidden>
+      <div class="section-h"><div class="eyebrow">Sensações por dose</div><div class="line"></div></div>
+      <div class="card" style="padding:0 15px" id="sdCard"></div>
+    </div>
+
     <div class="section">
       <div class="section-h"><div class="eyebrow">Medições e fotos</div><div class="line"></div></div>
       <div class="card" id="medResumo"></div>
@@ -767,15 +859,15 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
     <div class="section">
       <div class="section-h"><div class="eyebrow">Frasco manipulado</div><div class="line"></div></div>
       <div class="card" style="padding:15px">
-        <div class="field"><label class="eyebrow">Farmácia</label>
+        <div class="field"><label class="eyebrow" for="setPharm">Farmácia</label>
           <input type="text" id="setPharm" maxlength="80" placeholder="Nome da farmácia de manipulação"></div>
         <div class="two">
-          <div class="field"><label class="eyebrow">Lote</label>
+          <div class="field"><label class="eyebrow" for="setLot">Lote</label>
             <input type="text" id="setLot" maxlength="60" placeholder="000000"></div>
-          <div class="field"><label class="eyebrow">Concentração</label>
+          <div class="field"><label class="eyebrow" for="setConc">Concentração</label>
             <input type="text" id="setConc" maxlength="60" placeholder="mg/mL"></div>
         </div>
-        <div class="field" style="margin-bottom:0"><label class="eyebrow">Validade</label>
+        <div class="field" style="margin-bottom:0"><label class="eyebrow" for="setVal">Validade</label>
           <input type="date" id="setVal"></div>
         <div class="calc" id="concCalc"></div>
         <div id="stockBox"></div>
@@ -791,11 +883,16 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
       <div class="card" style="padding:4px 15px 12px">
         <div class="row-sw" style="display:block">
           <div class="t" style="margin-bottom:9px"><b>Hora do aviso</b><span>no dia previsto da aplicação</span></div>
-          <input type="time" id="setHour">
+          <input type="time" id="setHour" aria-label="Hora do aviso">
         </div>
         <div class="row-sw" style="display:block">
           <div class="t" style="margin-bottom:9px"><b>Avisar também antes</b><span>um aviso extra, antes da hora</span></div>
           <div class="chips" id="leadChips"></div>
+        </div>
+        <div class="row-sw" style="display:block">
+          <div class="t" style="margin-bottom:9px"><b>Lembrete de pesagem</b><span id="pesoRemSub">uma vez por semana, no mesmo dia e horário</span></div>
+          <div class="chips" id="pesoDias" role="group" aria-label="Dia da pesagem"></div>
+          <div id="pesoHoraRow" style="margin-top:12px" hidden><label class="eyebrow" for="pesoHora" style="display:block;margin-bottom:6px">Horário</label><input type="time" id="pesoHora"></div>
         </div>
         <div class="row-sw">
           <div class="t"><b>Aviso no celular</b><span id="notifSub">Desligado</span></div>
@@ -899,15 +996,15 @@ hr.dash{border:0;border-top:1px dashed var(--rule-2);margin:16px 0}
   <div id="sheetBody"></div>
 </div>
 
-<nav class="tabs">
-  <div class="inner">
-    <button data-tab="hoje" aria-selected="true">
+<nav class="tabs" aria-label="Seções">
+  <div class="inner" role="tablist">
+    <button role="tab" data-tab="hoje" aria-selected="true">
       <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Hoje</button>
-    <button data-tab="mapa" aria-selected="false">
+    <button role="tab" data-tab="mapa" aria-selected="false">
       <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v8M12 16l-4 5M12 16l4 5M6 10h12"/></svg></span>Mapa</button>
-    <button data-tab="diario" aria-selected="false">
+    <button role="tab" data-tab="diario" aria-selected="false">
       <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>Diário</button>
-    <button data-tab="ajustes" aria-selected="false">
+    <button role="tab" data-tab="ajustes" aria-selected="false">
       <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></span>Ajustes</button>
   </div>
 </nav>
@@ -1011,10 +1108,10 @@ const DOSES = [2.5, 5, 7.5, 10, 12.5, 15];
 const FEELINGS = ["Tudo bem","Náusea","Enjoo","Azia","Dor no local","Vermelhidão","Hematoma","Cansaço","Intestino preso","Sem fome"];
 
 /* ajustes que viajam com a conta (o tema fica só em cada aparelho) */
-const SYNC_KEYS = ["dose","interval","pharmacy","lot","conc","val","weekday","hour","lead","next","vialMl","vialStart","goalKg","heightCm"];
-const DEFAULTS = { dose:2.5, interval:7, pharmacy:"", lot:"", conc:"", val:"", weekday:4, hour:"21:00", lead:0, next:0, vialMl:0, vialStart:0, goalKg:0, heightCm:0 };
+const SYNC_KEYS = ["dose","interval","pharmacy","lot","conc","val","weekday","hour","lead","next","vialMl","vialStart","goalKg","heightCm","pesoDia","pesoHora"];
+const DEFAULTS = { dose:2.5, interval:7, pharmacy:"", lot:"", conc:"", val:"", weekday:4, hour:"21:00", lead:0, next:0, vialMl:0, vialStart:0, goalKg:0, heightCm:0, pesoDia:-1, pesoHora:"07:30" };
 /* preferências só deste aparelho: não viajam com a conta */
-const LOCAL_KEYS = ["theme","remind","icsAt","tour","push"];
+const LOCAL_KEYS = ["theme","remind","icsAt","tour","push","setupDone"];
 const keepLocal = s => { const o = {}; if (s && typeof s === "object") LOCAL_KEYS.forEach(k => { if (k in s) o[k] = s[k]; }); return o; };
 const freshDb = prev => ({
   entries: [], weights: [], meas: [], fotos: [],
@@ -1165,6 +1262,7 @@ function renderHoje(){
     (st.pharmacy ? '<p class="note" style="margin:11px 0 0">' + esc(st.pharmacy) + '</p>' : '');
 
   renderTour();
+  renderPesoHoje();
   const rec = sorted().slice(0,3);
   document.getElementById("recentList").innerHTML = rec.length
     ? rec.map(entryRow).join("")
@@ -1302,6 +1400,7 @@ function renderAjustes(){
   paintConcCalc();
   renderStock();
   renderPrivacy();
+  renderPesoRem();
   document.getElementById("storageNote").textContent = Cloud.signedIn()
     ? "Seus registros ficam neste aparelho e numa cópia privada na sua conta (Google Firebase). Só você consegue ler."
     : "Tudo fica guardado " + Store.mode() + ". Nada é enviado para servidor nenhum.";
@@ -1316,7 +1415,7 @@ function render(){
   renderSub();
   if (view === "hoje") renderHoje();
   if (view === "mapa") renderMapa();
-  if (view === "diario") renderDiario();
+  if (view === "diario") { renderDiario(); renderSensDose(); }
   if (view === "ajustes") renderAjustes();
   if (view === "medidas") renderMedidas();
   if (view === "medida") renderMedida();
@@ -1341,8 +1440,10 @@ function openSheet(html){
   document.getElementById("scrim").hidden = false;
   document.getElementById("sheet").hidden = false;
   requestAnimationFrame(() => document.body.classList.add("sheet-open"));
+  Nav.sheetOpened();
 }
 function closeSheet(){
+  Nav.sheetClosed();
   document.body.classList.remove("sheet-open");
   clearTimeout(sheetTimer);
   sheetTimer = setTimeout(() => {
@@ -1473,7 +1574,7 @@ function openEntry(entry, zoneId, pos){
    ===================================================== */
 document.querySelector("nav.tabs").addEventListener("click", ev => {
   const b = ev.target.closest("[data-tab]"); if (!b) return;
-  view = b.dataset.tab; selectedZone = null; render();
+  view = b.dataset.tab; selectedZone = null; Nav.tab(view); render();
   window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" });
 });
 
@@ -1717,7 +1818,8 @@ const settingsOut = () => ({
   pharmacy: cut(db.settings.pharmacy, 80), lot: cut(db.settings.lot, 60), conc: cut(db.settings.conc, 60),
   val: cut(db.settings.val, 12), weekday: cut(db.settings.weekday, 2), hour: cut(db.settings.hour, 8),
   lead: num(db.settings.lead), next: num(db.settings.next),
-  vialMl: num(db.settings.vialMl), vialStart: num(db.settings.vialStart), goalKg: num(db.settings.goalKg), heightCm: num(db.settings.heightCm)
+  vialMl: num(db.settings.vialMl), vialStart: num(db.settings.vialStart), goalKg: num(db.settings.goalKg), heightCm: num(db.settings.heightCm),
+  pesoDia: (typeof db.settings.pesoDia === "number" ? db.settings.pesoDia : -1), pesoHora: cut(db.settings.pesoHora || "07:30", 5)
 });
 function applyRemoteSettings(r){
   const s = db.settings;
@@ -1731,6 +1833,8 @@ function applyRemoteSettings(r){
   if ("vialStart" in r) s.vialStart = num(r.vialStart);
   if ("goalKg" in r) s.goalKg = num(r.goalKg);
   if ("heightCm" in r) s.heightCm = num(r.heightCm);
+  if ("pesoDia" in r) s.pesoDia = (typeof r.pesoDia === "number" && r.pesoDia >= -1 && r.pesoDia <= 6) ? r.pesoDia : -1;
+  if (typeof r.pesoHora === "string" && /^\d{1,2}:\d{2}$/.test(r.pesoHora)) s.pesoHora = r.pesoHora;
   s.u = num(r.u);
   resetSig();
 }
@@ -2108,7 +2212,7 @@ window.addEventListener("online", () => { if (Cloud.signedIn()) Cloud.sync("onli
 /* =====================================================
    12. DATA PREVISTA, LEMBRETES, VOLUME DA DOSE, PONTUALIDADE
    ===================================================== */
-const APP_VERSION = '2026.10.14.3'; /*v*/
+const APP_VERSION = '2026.12.02.2'; /*v*/
 const dayStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const calDays = ts => Math.round((dayStart(ts) - dayStart(Date.now())) / DAY);     // 0 = hoje, 1 = amanhã, -1 = ontem
 const pad2 = n => String(n).padStart(2, "0");
@@ -2332,7 +2436,7 @@ function renderTour(){
   card.innerHTML = steps.map(x => '<button class="row' + (x.done ? ' done' : '') + '" data-tour="' + x.id + '" type="button"><span class="chk">✓</span><span><b>' + x.t + '</b><small>' + x.s + '</small></span></button>').join("");
 }
 function goSettings(targetId){
-  view = "ajustes"; selectedZone = null; render();
+  view = "ajustes"; selectedZone = null; Nav.tab(view); render();
   window.scrollTo({ top: 0 });
   setTimeout(() => { const el = document.getElementById(targetId); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
 }
@@ -2386,9 +2490,10 @@ function startSW(){
   });
 }
 function handleUrlAction(){
-  if (new URLSearchParams(location.search).get("acao") !== "registrar") return;
-  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
-  openEntry(null, suggestZone().id, null);
+  const acao = new URLSearchParams(location.search).get("acao");
+  if (acao !== "registrar" && acao !== "pesar") return;
+  try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {}
+  if (acao === "pesar") openPesar(); else openEntry(null, suggestZone().id, null);
 }
 
 document.getElementById("reschedBtn").addEventListener("click", openResched);
@@ -2467,6 +2572,8 @@ const Push = (() => {
     if (!active()) return 0;
     const now = Date.now(), items = {}, info = dueInfo();
     if (info && db.settings.remind) reminderPlan(info).forEach(p => { if (p.at > now) items[p.key] = { at: p.at, title: p.title, body: p.body, tag: p.tag }; });
+    const pz = db.settings.remind ? proxPesagem(now) : null;
+    if (pz) { const a = avisoPesagem(pz); items.pesagem = { at: a.at, title: a.title, body: a.body, tag: a.tag }; }
     if (testAt > now) items.teste = { at: testAt, title: "Pontual: aviso de teste", body: "Chegou com o app fechado. Está tudo certo.", tag: "pontual-teste" };
     const ats = Object.keys(items).map(k => items[k].at);
     if (!ats.length) { await Cloud.raw("DELETE", "lembretes/{uid}"); return 0; }
@@ -2607,6 +2714,7 @@ function reportText(m){
   L.push("Aplicações no período: " + m.E.length);
   if (m.first) L.push("Primeira aplicação registrada: " + dd(m.first.ts));
   L.push("Dose atual: " + String(s.dose).replace(".", ",") + " mg · intervalo: " + s.interval + " dias");
+  const dh = doseHistTxt(); if (dh) L.push("Histórico de dose: " + dh);
   if (m.pu) L.push("Pontualidade: " + m.pu.pct + "% (" + m.pu.ok + " de " + m.pu.total + " dentro de ±1 dia do previsto)");
   if (m.ws) L.push("Peso: " + fmtKg(m.ws.first.kg) + " kg → " + fmtKg(m.ws.last.kg) + " kg (" + (m.ws.delta > 0 ? "+" : (m.ws.delta < 0 ? "−" : "")) + fmtKg(Math.abs(m.ws.delta)) + " kg)" + (m.ws.goal ? " · meta " + fmtKg(m.ws.goal) + " kg" : ""));
   const im = imcAtual();
@@ -2621,6 +2729,8 @@ function reportText(m){
   m.E.forEach(e => { const z = zoneById(e.zoneId), d = new Date(e.ts);
     L.push(dd(d) + " " + fTime.format(d) + " · " + (z ? z.n : e.zoneId) + " · " + String(e.dose).replace(".", ",") + " mg" + (e.lot ? " · lote " + e.lot : "") + (arr(e.feelings).length ? " · " + arr(e.feelings).join(", ") : "") + (e.note ? " · obs: " + e.note : "")); });
   if (m.W.length) { L.push("", "PESOS"); m.W.forEach(w => L.push(dd(w.ts) + " · " + fmtKg(w.kg) + " kg")); }
+  const sdz = sensPorDose().filter(x => x.top.length);
+  if (sdz.length) { L.push("", "SENSAÇÕES POR DOSE"); sensPorDose().forEach(x => L.push(doseTxt(x.dose) + " (" + x.n + (x.n === 1 ? " aplicação" : " aplicações") + "): " + (x.top.length ? x.top.map(t => t[0] + " em " + t[1]).join(", ") : "nenhuma sensação anotada"))); }
   const ms = medSummary();
   if (ms.length) { L.push("", "MEDIDAS"); ms.forEach(x => L.push(x.def.n + ": " + fmtV(x.last.v, x.def.u) + " em " + dd(x.last.ts) + (x.delta !== null ? " (" + (x.delta > 0 ? "+" : (x.delta < 0 ? "−" : "")) + fmtV(Math.abs(x.delta), x.def.u) + " desde " + dd(x.first.ts) + ")" : ""))); }
   L.push("", "Registro pessoal feito no app Pontual com o que a pessoa anotou. Não substitui prontuário nem a orientação de quem prescreve.");
@@ -2633,6 +2743,7 @@ function reportHtml(m){
     '<table class="rkv">' +
     kv("Aplicações no período", m.E.length) + kv("Primeira aplicação registrada", m.first ? dd(m.first.ts) : "") +
     kv("Dose atual", esc(String(s.dose).replace(".", ",")) + " mg · intervalo de " + esc(s.interval) + " dias") +
+    kv("Histórico de dose", doseHistTxt()) +
     kv("Pontualidade", m.pu ? m.pu.pct + "% (" + m.pu.ok + " de " + m.pu.total + " dentro de ±1 dia do previsto)" : "") +
     kv("Peso", m.ws ? fmtKg(m.ws.first.kg) + " kg → " + fmtKg(m.ws.last.kg) + " kg (" + (m.ws.delta > 0 ? "+" : (m.ws.delta < 0 ? "−" : "")) + fmtKg(Math.abs(m.ws.delta)) + " kg)" + (m.ws.goal ? " · meta " + fmtKg(m.ws.goal) + " kg" : "") : "") +
     kv("IMC atual", im ? imcFmt(im.v) + " (" + esc(im.f.n) + ") · altura " + fmtAltura(im.cm) : "") +
@@ -2647,6 +2758,7 @@ function reportHtml(m){
         return '<tr><td>' + dd(d) + '<br>' + fTime.format(d) + '</td><td>' + esc(z ? z.n : e.zoneId) + '</td><td>' + esc(String(e.dose).replace(".", ",")) + ' mg</td><td>' + esc(e.lot || "—") + '</td><td>' +
           esc(arr(e.feelings).join(", ")) + (e.note ? (arr(e.feelings).length ? "<br>" : "") + 'obs: ' + esc(e.note) : "") + '</td></tr>'; }).join("") + '</tbody></table>' : '<p>Nenhuma aplicação no período.</p>') +
     (m.W.length ? '<h2>Pesos</h2><table class="rlist"><thead><tr><th>Data</th><th>Peso</th></tr></thead><tbody>' + m.W.map(w => '<tr><td>' + dd(w.ts) + '</td><td>' + fmtKg(w.kg) + ' kg</td></tr>').join("") + '</tbody></table>' : '') +
+    (sensPorDose().some(x => x.top.length) ? '<h2>Sensações por dose</h2><table class="rlist"><thead><tr><th>Dose</th><th>Aplicações</th><th>Sensações anotadas</th></tr></thead><tbody>' + sensPorDose().map(x => '<tr><td>' + doseTxt(x.dose) + '</td><td>' + x.n + '</td><td>' + (x.top.length ? x.top.map(t => esc(t[0]) + ' em ' + t[1]).join(', ') : '—') + '</td></tr>').join('') + '</tbody></table>' : '') +
     (medSummary().length ? '<h2>Medidas</h2><table class="rlist"><thead><tr><th>Medida</th><th>Último valor</th><th>Data</th><th>Variação</th></tr></thead><tbody>' + medSummary().map(x => '<tr><td>' + esc(x.def.n) + '</td><td>' + fmtV(x.last.v, x.def.u) + '</td><td>' + dd(x.last.ts) + '</td><td>' + (x.delta !== null ? (x.delta > 0 ? '+' : (x.delta < 0 ? '−' : '')) + fmtV(Math.abs(x.delta), x.def.u) : '—') + '</td></tr>').join('') + '</tbody></table>' : '') +
     '<p class="rfoot">Registro pessoal feito no app Pontual com o que a pessoa anotou. Não substitui prontuário nem a orientação de quem prescreve.</p></article>';
 }
@@ -3144,7 +3256,7 @@ const Chart = (() => {
     const vs = g.pontos.map(p => p.v), dmax = Math.max.apply(null, vs), dmin = Math.min.apply(null, vs);
     const goal = g.opts.goal > 0 ? g.opts.goal : null;
     const max = goal ? Math.max(dmax, goal) : dmax, min = goal ? Math.min(dmin, goal) : dmin;
-    const padL = 14, padR = 14, topo = 24, base = H - 30, span = (max - min) || 1, n = g.pontos.length, plano = (max === min);
+    const padL = 14, padR = 14, topo = 24, base = H - ((g.opts.marks && g.opts.marks.length) ? 46 : 30), span = (max - min) || 1, n = g.pontos.length, plano = (max === min);
     const X = i => padL + (W - padL - padR) * (n === 1 ? 0.5 : i / (n - 1));
     const Y = v => plano ? (topo + base) / 2 : base - (base - topo) * (v - min) / span;     // sem variação: a linha fica no meio
     return { W, H, max, min, dmax, dmin, goal, padL, padR, topo, base, X, Y, n, plano, iMax: vs.indexOf(dmax), iMin: vs.lastIndexOf(dmin) };
@@ -3178,6 +3290,15 @@ const Chart = (() => {
     c.strokeStyle = T.rule; c.lineWidth = 1; c.setLineDash([3, 4]);
     [0, .5, 1].forEach(f => { const y = L.topo + (L.base - L.topo) * f; c.beginPath(); c.moveTo(L.padL, y); c.lineTo(L.W - L.padR, y); c.stroke(); });
     c.setLineDash([]);
+    // mudanças de dose: linha pontilhada e o valor da dose logo abaixo do gráfico
+    let lastLx = -1e9;
+    (g.opts.marks || []).forEach(m => {
+      const x = L.X(m.x);
+      c.strokeStyle = T.muted; c.globalAlpha = .6; c.lineWidth = 1; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(x, L.topo - 2); c.lineTo(x, L.base); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+      c.font = "700 9.5px " + FONT; const w = c.measureText(m.label).width, lx = Math.max(L.padL + w / 2, Math.min(L.W - L.padR - w / 2, x));
+      if (lx - lastLx < w + 8) return;
+      lastLx = lx; c.fillStyle = T.muted; c.textAlign = "center"; c.fillText(m.label, lx, L.base + 13);
+    });
     // meta (só no peso)
     if (L.goal) {
       const y = L.Y(L.goal);
@@ -3278,8 +3399,8 @@ window.addEventListener("resize", () => Chart.redraw());
 /* ---------- navegação entre as telas de dentro do Diário ---------- */
 const PARENT = { medidas: "diario", medida: "medidas", fotos: "medidas" };
 let medCampo = "peso", fotoSel = false, fotoPick = [];
-function go(v, campo){ if (campo) medCampo = campo; view = v; selectedZone = null; fotoSel = false; fotoPick = []; render(); window.scrollTo(0, 0); }
-const goBack = () => go(PARENT[view] || "diario");
+function go(v, campo, noPush){ if (campo) medCampo = campo; if (!noPush && PARENT[v]) Nav.push(v, campo); view = v; selectedZone = null; fotoSel = false; fotoPick = []; render(); window.scrollTo(0, 0); }
+const goBack = () => Nav.back();
 function renderSub(){
   const sub = !!PARENT[view];
   document.body.dataset.sub = sub ? "1" : "";
@@ -3305,10 +3426,6 @@ function thumbEl(id){
     if (src) { const im = document.createElement("img"); im.src = src; im.alt = ""; im.decoding = "async"; box.appendChild(im); } else box.classList.add("none");
   }).catch(() => box.classList.remove("skel"));
   return box;
-}
-function plotSerie(cv, s, k){
-  const def = medDef(k), goal = k === "peso" ? num(db.settings.goalKg) : 0;
-  Chart.plot(cv, s.map(p => ({ v: p.v, rot: shortDate(p.ts), dica: longDate(p.ts) })), v => fmtV(v, def.u), { goal, onPonto: i => openMedEdit(s[i], k) });
 }
 const histBtn = k => '<button class="mhist" type="button" data-nav="medida" data-campo="' + k + '">Histórico e edição' + CHEV + '</button>';
 
@@ -3337,8 +3454,8 @@ function renderMedidas(){
   if (ws.length) {
     const u = ws[ws.length - 1], pr = ws[ws.length - 2], goal = num(db.settings.goalKg);
     wBox.innerHTML = '<div class="mtop"><div><div class="msub">Peso corporal</div><div class="mval"><b>' + fmtV(u.v, "kg") + '</b>' +
-      (pr ? '<span class="mdelta ' + (u.v - pr.v <= 0 ? "dn" : "upv") + '">' + deltaTxt(u.v - pr.v) + '</span>' : '') + '</div></div><div class="mdate">' + dd(u.ts) + '</div></div>' + perdaHtml(perdaPeso());
-    if (ws.length >= 2) { const cv = document.createElement("canvas"); cv.className = "graf"; wBox.appendChild(cv); requestAnimationFrame(() => plotSerie(cv, ws, "peso")); }
+      (pr ? '<span class="mdelta ' + (u.v - pr.v <= 0 ? "dn" : "upv") + '">' + deltaTxt(u.v - pr.v) + '</span>' : '') + '</div></div><div class="mdate">' + dd(u.ts) + '</div></div>' + perdaHtml(perdaPeso()) + ((perdaPeso() && !perdaPeso().unico && perdaPeso().delta < 0) ? '<button class="linkbtn" type="button" data-share="1" style="padding:0;margin:0 0 6px">Compartilhar meu progresso</button>' : '');
+    if (ws.length >= 2) wBox.appendChild(chartBlock(ws, "peso"));
     wBox.insertAdjacentHTML("beforeend", histBtn("peso"));
   } else wBox.innerHTML = '<p class="note" style="margin:0">Registre peso, gordura e medidas para acompanhar a evolução do corpo junto com o tratamento. Toque em Registrar.</p>';
   renderImcCard();
@@ -3354,7 +3471,7 @@ function renderMedida(){
   const def = medDef(medCampo); if (!def) return;
   const s = medSeries(def.k), cb = document.getElementById("dChart"), gs = document.getElementById("dGoalSec");
   cb.innerHTML = "";
-  if (s.length >= 2) { const cv = document.createElement("canvas"); cv.className = "graf"; cb.appendChild(cv); requestAnimationFrame(() => plotSerie(cv, s, def.k)); }
+  if (s.length >= 2) cb.appendChild(chartBlock(s, def.k));
   else cb.innerHTML = '<p class="note" style="margin:0">' + (s.length ? "Com mais um registro o gráfico aparece." : "Nenhum registro de " + def.n.toLowerCase() + " ainda. Toque em Registrar.") + '</p>';
   gs.hidden = def.k !== "peso";
   if (def.k === "peso") {
@@ -3414,7 +3531,7 @@ function openMedReg(focusK){
       vals[m.k] = +v.toFixed(1);
     }
     if (!Object.keys(vals).length) { toast("Preencha pelo menos uma medida"); return; }
-    const ts = tsOfDay(iso), now = Date.now();
+    const snapPeso = pesoSnap(), ts = tsOfDay(iso), now = Date.now();
     Object.keys(vals).forEach(k => {
       if (k === "peso") db.weights.push({ id: uid(), ts, kg: vals[k], u: now });
       else db.meas.push({ id: uid(), ts, k, v: vals[k], u: now });
@@ -3422,6 +3539,7 @@ function openMedReg(focusK){
     await persist(); closeSheet(); render();
     const n = Object.keys(vals).length, pc = vals.peso ? perdaCurta(perdaPeso()) : "";
     toast((n === 1 ? "Medida registrada" : n + " medidas registradas") + (pc ? " · " + pc : ""));
+    if (vals.peso) celebrarPeso(snapPeso, ts);
   });
 }
 function openMedEdit(rec, k){
@@ -3763,6 +3881,482 @@ function perdaHtml(P){
 }
 document.addEventListener("click", ev => { if (ev.target.closest("#perdaMeta")) openGoal(); });
 
+/* =====================================================
+   20. PESO NA TELA HOJE, PESAGEM RÁPIDA E MARCOS
+   ===================================================== */
+const kg1 = v => (Math.round(v * 10) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+function pesoSnap(){
+  const s = medSeries("peso");
+  if (!s.length) return { n: 0 };
+  return { n: s.length, start: s[0].v, startTs: s[0].ts, cur: s[s.length - 1].v, lastTs: s[s.length - 1].ts, min: Math.min.apply(null, s.map(p => p.v)) };
+}
+function sparkSvg(s){
+  const pts = s.slice(-16), W = 300, H = 54, pad = 6;
+  const vs = pts.map(p => p.v), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs), span = (mx - mn) || 1;
+  const X = i => pad + (W - pad * 2) * (pts.length === 1 ? .5 : i / (pts.length - 1));
+  const Y = v => mx === mn ? H / 2 : pad + (H - pad * 2) * (mx - v) / span;
+  const line = pts.map((p, i) => X(i).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ");
+  const L = pts.length - 1;
+  return '<svg class="ph-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--violet)" stop-opacity=".28"/><stop offset="1" stop-color="var(--violet)" stop-opacity="0"/></linearGradient></defs>' +
+    '<polygon points="' + X(0).toFixed(1) + ',' + H + ' ' + line + ' ' + X(L).toFixed(1) + ',' + H + '" fill="url(#phg)"/>' +
+    '<polyline points="' + line + '" fill="none" stroke="var(--violet)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
+    '<span class="ph-dot" style="left:' + (X(L) / W * 100).toFixed(2) + '%;top:' + (Y(pts[L].v) / H * 100).toFixed(2) + '%"></span>';
+}
+
+/* pesagem rápida: o valor já vem com o último peso; ajuste com − e + ou digite */
+function openPesar(){
+  const snap = pesoSnap(), today = isoDay(Date.now());
+  openSheet(
+    '<h2 id="sheetTitle">Registrar peso</h2>' +
+    '<p class="sub">' + (snap.n ? "Ajuste a partir da última pesagem (" + kg1(snap.cur) + " kg) ou digite o valor." : "Digite o seu peso de hoje. Ele vira o ponto de partida.") + '</p>' +
+    '<div class="wstep"><button type="button" id="wMinus" aria-label="Diminuir 0,1 kg">−</button>' +
+    '<div class="wbox"><input type="text" inputmode="decimal" id="wVal" maxlength="5" autocomplete="off" aria-label="Peso em kg" placeholder="00,0" value="' + (snap.n ? kg1(snap.cur) : "") + '"><span>kg</span></div>' +
+    '<button type="button" id="wPlus" aria-label="Aumentar 0,1 kg">+</button></div>' +
+    '<div class="wdiff" id="wDiff"></div>' +
+    '<div class="field" style="margin-top:14px"><label class="eyebrow" for="wDate">Data</label><input type="date" id="wDate" value="' + today + '" max="' + today + '"></div>' +
+    '<div class="sheet-actions"><button class="btn btn-ghost" id="wNo" type="button">Cancelar</button><button class="btn btn-primary" id="wSave" type="button">Salvar</button></div>'
+  );
+  const b = document.getElementById("sheetBody"), inp = b.querySelector("#wVal"), diff = b.querySelector("#wDiff");
+  const paint = () => {
+    const v = numBR(inp.value);
+    if (!snap.n || v === null || !(v >= 20 && v <= 400)) { diff.textContent = ""; diff.className = "wdiff"; return; }
+    const d = Math.round((v - snap.cur) * 10) / 10;
+    diff.textContent = d === 0 ? "igual à última pesagem" : deltaTxt(d) + " desde a última pesagem";
+    diff.className = "wdiff" + (d < 0 ? " dn" : "");
+  };
+  const step = k => { const v = numBR(inp.value); const base = (v !== null && v >= 20 && v <= 400) ? v : (snap.n ? snap.cur : 70); inp.value = kg1(Math.min(400, Math.max(20, Math.round((base + k) * 10) / 10))); buzz(6); paint(); };
+  b.querySelector("#wMinus").addEventListener("click", () => step(-0.1));
+  b.querySelector("#wPlus").addEventListener("click", () => step(0.1));
+  inp.addEventListener("input", paint);
+  inp.addEventListener("focus", () => { try { inp.select(); } catch (e) {} });
+  paint();
+  b.querySelector("#wNo").addEventListener("click", closeSheet);
+  b.querySelector("#wSave").addEventListener("click", async () => {
+    const v = numBR(inp.value), iso = b.querySelector("#wDate").value;
+    if (v === null || !(v >= 20 && v <= 400)) { toast("Informe um peso entre 20 e 400 kg"); inp.focus(); return; }
+    if (!iso || isNaN(new Date(iso + "T12:00:00").getTime())) { toast("Escolha a data"); return; }
+    const ts = tsOfDay(iso), kg = Math.round(v * 10) / 10;
+    db.weights.push({ id: uid(), ts, kg, u: Date.now() });
+    await persist(); closeSheet(); render();
+    if (!celebrarPeso(snap, ts)) {
+      if (!snap.n || ts < snap.lastTs) { toast("Peso registrado"); return; }
+      const d = Math.round((kg - snap.cur) * 10) / 10;
+      const tr = tendencia();
+      toast("Peso registrado · " + (d === 0 ? "igual à última pesagem" : deltaTxt(d) + " desde a última") + (kg < snap.min ? " · menor peso desde o início" : "") + (d > 0 && tr && tr.kgSem <= -0.05 ? " · a tendência segue de queda" : ""));
+    }
+  });
+}
+
+/* marcos: meta atingida, 5% / 10% / 15% / 20% do peso inicial, cada 5 kg perdidos, e o primeiro registro */
+function marcoPeso(snap, newTs){
+  const P = perdaPeso(); if (!P) return null;
+  if (!snap.n) return { kind: "inicio", big: kg1(P.u.v) + " kg", title: "Ponto de partida registrado" };
+  if (newTs < snap.lastTs) return null;                      // peso antigo lançado depois: não é novidade
+  const start = snap.start, lossB = start - snap.cur, lossA = start - P.u.v;
+  if (!(lossA > lossB)) return null;
+  if (P.goal && snap.cur > P.goal + 0.05 && P.chegou) return { kind: "meta", big: fmtV(P.goal, "kg"), title: "Você chegou à sua meta" };
+  for (const p of [20, 15, 10, 5]) { const t = start * p / 100; if (lossB < t && lossA >= t) return { kind: "pct", big: p + "%", title: p + "% do seu peso inicial" }; }
+  const kB = Math.floor(lossB / 5 + 1e-9), kA = Math.floor(lossA / 5 + 1e-9);
+  if (kA > kB && kA >= 1) return { kind: "kg", big: "−" + (kA * 5) + " kg", title: (kA * 5) + " kg a menos" };
+  return null;
+}
+function celebrarPeso(snap, newTs){
+  const m = marcoPeso(snap, newTs); if (!m) return false;
+  const P = perdaPeso(), falta = (P.goal && !P.chegou) ? " Faltam " + fmtV(P.falta, "kg") + " para a meta de " + fmtV(P.goal, "kg") + "." : "";
+  let txt;
+  if (m.kind === "inicio") txt = "A partir daqui, a tela Hoje mostra quanto você já perdeu a cada pesagem." + (P.goal ? falta : " Defina uma meta para ver também quanto falta.");
+  else if (m.kind === "meta") txt = "De " + fmtV(P.b.v, "kg") + " em " + dd(P.b.ts) + " até aqui: " + deltaTxt(P.delta) + (P.tempo ? " em " + P.tempo : "") + ". Converse com quem acompanha o seu tratamento sobre os próximos passos.";
+  else txt = "Você já perdeu " + fmtV(-P.delta, "kg") + " desde " + dd(P.b.ts) + (P.tempo ? ", em " + P.tempo : "") + "." + falta;
+  setTimeout(() => {
+    openSheet('<div class="cele"><div class="eyebrow">' + (m.kind === "inicio" ? "Começou" : "Marco alcançado") + '</div>' +
+      '<div class="cele-big' + (m.kind === "inicio" ? " ink" : "") + '">' + m.big + '</div>' +
+      '<h2 id="sheetTitle">' + m.title + '</h2><p class="sub">' + txt + '</p>' +
+      '<div class="sheet-actions">' + (m.kind === "inicio" && !P.goal ? '<button class="btn btn-ghost" id="celeGoal" type="button">Definir meta</button>' : '') + (m.kind !== "inicio" ? '<button class="btn btn-ghost" type="button" data-share="1">Compartilhar</button>' : '') +
+      '<button class="btn btn-primary" id="celeOk" type="button">' + (m.kind === "inicio" ? "Combinado" : "Seguir em frente") + '</button></div></div>');
+    const b = document.getElementById("sheetBody");
+    b.querySelector("#celeOk").addEventListener("click", closeSheet);
+    const g = b.querySelector("#celeGoal"); if (g) g.addEventListener("click", openGoal);
+    if (m.kind !== "inicio") { confete(); buzz([18, 70, 18, 70, 30]); }
+  }, 340);
+  return true;
+}
+function confete(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const old = document.getElementById("confetti"); if (old) old.remove();
+  const cv = document.createElement("canvas"); cv.id = "confetti"; document.body.appendChild(cv);
+  const dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+  const c = cv.getContext("2d"); c.scale(dpr, dpr);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const cores = [css("--violet"), css("--mark"), css("--green"), css("--mark"), css("--violet")];
+  const ps = Array.from({ length: 110 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .4, y: H * .42, vx: (Math.random() - .5) * 11, vy: -Math.random() * 13 - 5,
+    r: Math.random() * Math.PI, vr: (Math.random() - .5) * .35, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, cor: cores[Math.floor(Math.random() * cores.length)] }));
+  const t0 = performance.now(), dur = 2200;
+  const tick = t => {
+    const k = (t - t0) / dur; if (k >= 1 || !cv.isConnected) { cv.remove(); return; }
+    c.clearRect(0, 0, W, H); c.globalAlpha = k > .7 ? (1 - k) / .3 : 1;
+    ps.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.cor; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore(); });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+document.addEventListener("click", ev => {
+  if (ev.target.closest("[data-pesar]")) { openPesar(); return; }
+  if (ev.target.closest("[data-pmeta]")) openGoal();
+});
+
+/* =====================================================
+   21. RODADA DA AUDITORIA
+   voltar do sistema, ordem da tela Hoje, tendência, dose no gráfico, período do gráfico,
+   lembrete de pesagem, sensações por dose, configuração inicial e cartão de conquista
+   ===================================================== */
+
+/* ---------- voltar do sistema (Android, gesto do navegador) ----------
+   Cada tela de dentro do Diário e cada folha aberta viram uma entrada no histórico:
+   o voltar fecha a folha ou volta uma tela, em vez de sair do app. */
+const Nav = (() => {
+  let sheetEntry = false, skipPop = 0, wantPush = false;
+  const st = () => (history.state && history.state.pontual) ? history.state : null;
+  const depth = () => (st() && st().depth) || 0;
+  const safe = f => { try { f(); } catch (e) {} };
+  function init(){ safe(() => history.replaceState({ pontual: 1, v: view, depth: 0 }, "")); }
+  function push(v, campo){ safe(() => history.pushState({ pontual: 1, v, campo: campo || null, depth: depth() + 1 }, "")); }
+  function tab(v){ safe(() => history.replaceState(Object.assign({}, st() || { pontual: 1, depth: 0 }, { v, campo: null }), "")); }
+  function back(){ if (depth() > 0 && !st().sheet) history.back(); else go(PARENT[view] || "diario", null, true); }
+  function pushSheet(){ safe(() => history.pushState(Object.assign({}, st() || { pontual: 1, depth: 0, v: view }, { sheet: 1 }), "")); sheetEntry = true; }
+  function sheetOpened(){ if (sheetEntry) return; if (skipPop) { wantPush = true; return; } pushSheet(); }
+  function sheetClosed(){
+    wantPush = false;
+    if (!sheetEntry) return;
+    sheetEntry = false;
+    if (st() && st().sheet) { skipPop++; history.back(); }
+  }
+  window.addEventListener("popstate", ev => {
+    if (skipPop) {                                     // fomos nós que tiramos a entrada da folha
+      skipPop--;
+      if (wantPush && document.body.classList.contains("sheet-open")) { wantPush = false; pushSheet(); }
+      return;
+    }
+    try { Viewer.close(); } catch (e) {}
+    if (sheetEntry) { sheetEntry = false; closeSheet(); return; }   // voltar com folha aberta: só fecha a folha
+    const s = ev.state;
+    if (!s || !s.pontual) return;
+    if (s.campo) medCampo = s.campo;
+    view = s.v || "hoje"; selectedZone = null; fotoSel = false; fotoPick = [];
+    render(); window.scrollTo(0, 0);
+  });
+  return { init, push, tab, back, sheetOpened, sheetClosed };
+})();
+
+/* ---------- tendência (mínimos quadrados nas últimas 4 semanas) ---------- */
+function tendencia(){
+  const s = medSeries("peso"); if (s.length < 3) return null;
+  const last = s[s.length - 1], win = s.filter(p => p.ts >= last.ts - 28 * DAY);
+  if (win.length < 3) return null;
+  const spanD = (win[win.length - 1].ts - win[0].ts) / DAY; if (spanD < 10) return null;
+  const xs = win.map(p => (p.ts - win[0].ts) / (7 * DAY)), ys = win.map(p => p.v), n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let num_ = 0, den = 0; for (let i = 0; i < n; i++) { num_ += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+  if (!den) return null;
+  return { kgSem: num_ / den, semanas: Math.max(2, Math.round(spanD / 7)) };
+}
+const kgSemTxt = v => Math.abs(v) < 0.05 ? "estável" : (v < 0 ? "−" : "+") + kg1(Math.abs(v)) + " kg por semana";
+
+/* ---------- doses ---------- */
+function mudancasDose(){
+  const E = db.entries.slice().sort((a, b) => a.ts - b.ts), out = [];
+  let prev = null;
+  E.forEach(e => { const d = num(e.dose); if (!d) return; if (prev === null || d !== prev) out.push({ ts: e.ts, dose: d, primeira: prev === null }); prev = d; });
+  return out;
+}
+const doseTxt = d => String(d).replace(".", ",") + " mg";
+function doseHistTxt(){ const m = mudancasDose(); return m.length >= 2 ? m.map(x => doseTxt(x.dose) + " (" + dd(x.ts) + ")").join(" → ") : ""; }
+/* posição de cada mudança de dose no gráfico (que espaça os pontos por ordem, não por tempo) */
+function marcasDose(s){
+  if (s.length < 2) return [];
+  return mudancasDose().filter(m => !m.primeira && m.ts > s[0].ts && m.ts <= s[s.length - 1].ts).map(m => {
+    let i = 0; while (i < s.length - 2 && s[i + 1].ts < m.ts) i++;
+    const a = s[i], b = s[i + 1], f = b.ts === a.ts ? 0 : (m.ts - a.ts) / (b.ts - a.ts);
+    return { x: i + Math.max(0, Math.min(1, f)), label: doseTxt(m.dose) };
+  });
+}
+function sensPorDose(){
+  const g = {};
+  db.entries.forEach(e => { const d = num(e.dose); if (!d) return; const x = g[d] || (g[d] = { dose: d, n: 0, f: {} }); x.n++; arr(e.feelings).forEach(f => { x.f[f] = (x.f[f] || 0) + 1; }); });
+  return Object.keys(g).map(k => g[k]).sort((a, b) => a.dose - b.dose).map(x => ({ dose: x.dose, n: x.n, top: Object.keys(x.f).map(k => [k, x.f[k]]).sort((a, b) => b[1] - a[1]).slice(0, 3) }));
+}
+function renderSensDose(){
+  const sec = document.getElementById("sdSec"); if (!sec) return;
+  const g = sensPorDose(), show = g.length >= 2 && g.some(x => x.top.length);
+  sec.hidden = !show; if (!show) return;
+  document.getElementById("sdCard").innerHTML = g.map(x => '<div class="sdrow"><div class="sdd"><b>' + doseTxt(x.dose) + '</b><small>' + x.n + (x.n === 1 ? " aplicação" : " aplicações") + '</small></div>' +
+    '<div class="sdf">' + (x.top.length ? x.top.map(t => '<span>' + esc(t[0]) + ' <b>' + t[1] + ' de ' + x.n + '</b></span>').join("") : '<span class="none">nenhuma sensação anotada</span>') + '</div></div>').join("") +
+    '<p class="note" style="margin:8px 0 10px">Em quantas aplicações de cada dose você anotou cada sensação. Bom para levar à consulta.</p>';
+}
+
+/* ---------- gráfico com período e marcas de dose ---------- */
+const RANGES = [[30, "1 mês"], [90, "3 meses"], [180, "6 meses"], [0, "Tudo"]];
+let chartRange = null;                                   // null = automático: 3 meses se o histórico passar de 4 meses
+function rangeSerie(s){
+  const span = s.length ? (s[s.length - 1].ts - s[0].ts) / DAY : 0;
+  const r = chartRange === null ? (span > 120 ? 90 : 0) : chartRange;
+  if (!r) return { s, r, span };
+  const f = s.filter(p => p.ts >= s[s.length - 1].ts - r * DAY);
+  return { s: f.length >= 2 ? f : s.slice(-2), r, span };
+}
+function plotSerie(cv, s, k){
+  const def = medDef(k), goal = k === "peso" ? num(db.settings.goalKg) : 0;
+  Chart.plot(cv, s.map(p => ({ v: p.v, rot: shortDate(p.ts), dica: longDate(p.ts) })), v => fmtV(v, def.u),
+    { goal, marks: k === "peso" ? marcasDose(s) : [], onPonto: i => openMedEdit(s[i], k) });
+}
+function chartBlock(full, k){
+  const box = document.createElement("div"); box.className = "cblock";
+  const paint = () => {
+    const R = rangeSerie(full), marks = k === "peso" ? marcasDose(R.s) : [];
+    box.innerHTML = (R.span > 35 ? '<div class="rchips" role="group" aria-label="Período do gráfico">' + RANGES.filter(x => !x[0] || x[0] < R.span + 20).map(x => '<button type="button" class="rchip" data-range="' + x[0] + '" aria-pressed="' + (x[0] === R.r) + '">' + x[1] + '</button>').join("") + '</div>' : '') +
+      '<canvas class="graf"></canvas>' + (marks.length ? '<p class="doseleg"><i></i>linhas pontilhadas: mudanças de dose</p>' : '');
+    const cv = box.querySelector("canvas"); requestAnimationFrame(() => plotSerie(cv, R.s, k));
+  };
+  box.addEventListener("click", ev => { const b = ev.target.closest("[data-range]"); if (!b) return; chartRange = parseInt(b.dataset.range, 10); paint(); });
+  paint();
+  return box;
+}
+
+/* ---------- ordem da tela Hoje: no dia da aplicação ela vem primeiro; nos outros dias, o peso ---------- */
+function ordemHoje(hasPeso){
+  const sec = document.getElementById("pesoSec"), v = document.getElementById("view-hoje"); if (!sec || !v) return;
+  const info = dueInfo(), diaAplic = !!(info && calDays(info.ts) <= 0), top = hasPeso && !diaAplic;
+  const quick = document.getElementById("quickAdd").closest(".section"), app = v.querySelector(".rotulo").closest(".section");
+  if (top) { if (v.firstElementChild !== sec) v.insertBefore(sec, v.firstElementChild); }
+  else if (quick.nextElementSibling !== sec) quick.after(sec);
+  sec.classList.toggle("first", top); app.style.marginTop = top ? "" : "20px";
+  v.dataset.ordem = top ? "peso" : "aplicacao";
+}
+
+/* ---------- cartão de peso na tela Hoje (com ritmo e número animado) ---------- */
+let phShown = null;
+function countUp(el, from, to, fmt){
+  if (!el || from === to) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now(), dur = 700, node = el.firstChild;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); if (!node.isConnected) return; node.nodeValue = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  node.nodeValue = fmt(from); requestAnimationFrame(step);
+}
+function renderPesoHoje(){
+  const box = document.getElementById("pesoHome"); if (!box) return;
+  const s = medSeries("peso");
+  ordemHoje(s.length > 0);
+  if (!s.length) {
+    phShown = null;
+    box.innerHTML = '<div class="ph-empty"><b>Comece pelo ponto de partida</b><p>Registre o seu peso de hoje. A cada pesagem você vê aqui quanto já perdeu e quanto falta para a meta.</p></div>' +
+      '<button class="btn btn-primary" type="button" data-pesar="1">Registrar meu peso</button>';
+    return;
+  }
+  const P = perdaPeso(), u = P.u, ago = Math.max(0, -calDays(u.ts));
+  const quando = ago === 0 ? "pesado hoje" : (ago === 1 ? "pesado ontem" : "pesado há " + ago + " dias");
+  const lost = P.unico
+    ? '<div class="ph-lost"><b class="small">Ponto de partida</b><small>a próxima pesagem já mostra quanto mudou</small></div>'
+    : '<div class="ph-lost' + (P.delta < 0 ? " dn" : "") + '"><b>' + (P.delta === 0 ? "Mesmo peso" : deltaTxt(P.delta)) + '</b><small>desde ' + shortDate(P.b.ts) + (P.tempo ? " · " + P.tempo : "") + '</small></div>';
+  let goal = "";
+  if (P.goal) {
+    const pct = Math.round(P.prog * 100);
+    goal = '<div class="ph-bar" role="img" aria-label="' + pct + '% do caminho até a meta"><i class="' + (P.chegou ? "ok" : "") + '" style="width:' + pct + '%"></i></div>' +
+      '<div class="ph-goalrow' + (P.chegou ? " ok" : "") + '"><span>' + (P.chegou ? "Meta atingida: " + fmtV(P.goal, "kg") : "Faltam <b>" + fmtV(P.falta, "kg") + "</b> para " + fmtV(P.goal, "kg")) + '</span><span class="mono">' + pct + '%</span></div>';
+  } else if (!P.unico) goal = '<button class="linkbtn" type="button" data-pmeta="1" style="padding:0;font-size:13px">Definir uma meta de peso</button>';
+  const tr = tendencia(), lastD = s.length >= 2 ? Math.round((u.v - s[s.length - 2].v) * 10) / 10 : 0;
+  let ritmo = "";
+  if (tr) {
+    ritmo = (lastD > 0 && tr.kgSem <= -0.05)
+      ? '<div class="ph-trend">Subiu ' + fmtV(lastD, "kg") + ' desde a última pesagem, mas a tendência das últimas semanas segue de queda (' + kgSemTxt(tr.kgSem) + '). Oscilações de água e sal são normais.</div>'
+      : '<div class="ph-trend">Ritmo: <b>' + kgSemTxt(tr.kgSem) + '</b> nas últimas ' + tr.semanas + ' semanas</div>';
+    if (tr.kgSem < -1.5) ritmo += '<div class="ph-trend alerta">Ritmo acima de 1,5 kg por semana: vale comentar com quem acompanha o seu tratamento.</div>';
+  }
+  const semLembrete = !(num(db.settings.pesoDia) >= 0 && typeof db.settings.pesoDia === "number");
+  box.innerHTML =
+    '<div class="ph-top"><div><div class="ph-kg">' + kg1(u.v) + '<span>kg</span></div><div class="ph-sub">' + quando + '</div></div>' + lost + '</div>' +
+    (s.length >= 2 ? '<div class="ph-sw">' + sparkSvg(s) + '</div>' : '') + goal + ritmo +
+    (ago >= 7 ? '<div class="ph-nudge">Sua última pesagem foi há ' + ago + ' dias. Que tal se pesar hoje?' + (semLembrete ? ' <button class="linkbtn" type="button" data-pesorem="1">Criar lembrete semanal</button>' : '') + '</div>' : '') +
+    '<button class="btn btn-soft ph-act" type="button" data-pesar="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar peso</button>';
+  if (phShown && view === "hoje") {
+    countUp(box.querySelector(".ph-kg"), phShown.kg, u.v, kg1);
+    if (!P.unico && phShown.delta !== null && P.delta !== 0) countUp(box.querySelector(".ph-lost b"), phShown.delta, P.delta, x => deltaTxt(Math.round(x * 10) / 10));
+  }
+  phShown = { kg: u.v, delta: P.unico ? null : P.delta };
+}
+
+/* ---------- lembrete semanal de pesagem ---------- */
+const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], DIAS_LONGOS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const pesoDiaOk = () => typeof db.settings.pesoDia === "number" && db.settings.pesoDia >= 0 && db.settings.pesoDia <= 6;
+function pesoHoraParts(){ const m = String(db.settings.pesoHora || "07:30").match(/^(\d{1,2}):(\d{2})$/); return [m ? Math.min(23, +m[1]) : 7, m ? Math.min(59, +m[2]) : 30]; }
+/* próxima vez depois de "from"; se já pesou naquele dia, pula uma semana */
+function proxPesagem(from, cru){
+  if (!pesoDiaOk()) return null;
+  const hp = pesoHoraParts(), t = new Date(from); t.setHours(hp[0], hp[1], 0, 0);
+  t.setDate(t.getDate() + (db.settings.pesoDia - t.getDay() + 7) % 7);
+  if (t.getTime() <= from) t.setDate(t.getDate() + 7);
+  if (!cru) { const s = medSeries("peso"), u = s[s.length - 1]; if (u && dayStart(u.ts) === dayStart(t.getTime())) t.setDate(t.getDate() + 7); }
+  return t.getTime();
+}
+function avisoPesagem(at){
+  const quiet = Lock.enabled();
+  return { at, title: "Dia de pesagem", body: quiet ? "Hora de se pesar. Toque para abrir o Pontual." : "Suba na balança antes do café e registre: você vê na hora quanto já perdeu.", tag: "pontual-peso-" + at };
+}
+/* sem o servidor (sem conta): avisa com o app aberto ou em segundo plano */
+async function pesagemLocalCheck(){
+  try {
+    if (!pesoDiaOk() || !db.settings.remind || Notifier.perm() !== "granted" || Push.active()) return false;
+    const now = Date.now(), occ = proxPesagem(now - 7 * DAY, true);
+    if (!occ || occ > now || now - occ > 6 * 3600000) return false;
+    if (db.weights.some(w => dayStart(w.ts) === dayStart(occ))) return false;
+    let feito = null; try { feito = localStorage.getItem("pontual.pesoaviso"); } catch (e) {}
+    if (String(occ) === feito) return false;
+    try { localStorage.setItem("pontual.pesoaviso", String(occ)); } catch (e) {}
+    const a = avisoPesagem(occ), r = await Notifier.reg();
+    await r.showNotification(a.title, { body: a.body, tag: a.tag, icon: "icon-192.png", badge: "icon-192.png", data: { url: "./?acao=pesar" } });
+    return true;
+  } catch (e) { return false; }
+}
+function renderPesoRem(){
+  const box = document.getElementById("pesoDias"); if (!box) return;
+  const on = pesoDiaOk(), d = on ? db.settings.pesoDia : -1;
+  box.innerHTML = '<button class="chip" type="button" data-pdia="-1" aria-pressed="' + !on + '">Desligado</button>' +
+    [1, 2, 3, 4, 5, 6, 0].map(i => '<button class="chip v" type="button" data-pdia="' + i + '" aria-pressed="' + (d === i) + '" title="' + DIAS_LONGOS[i] + '">' + DIAS[i] + '</button>').join("");
+  const hr = document.getElementById("pesoHora"); if (hr && document.activeElement !== hr) hr.value = db.settings.pesoHora || "07:30";
+  document.getElementById("pesoHoraRow").hidden = !on;
+  const hp = pesoHoraParts(), hora = pad2(hp[0]) + ":" + pad2(hp[1]), avisoOn = !!db.settings.remind && Notifier.perm() === "granted";
+  document.getElementById("pesoRemSub").textContent = !on ? "uma vez por semana, no mesmo dia e horário"
+    : "toda " + DIAS_LONGOS[d] + (d === 0 || d === 6 ? "" : "-feira") + " às " + hora + (avisoOn ? (Push.active() ? " · chega com o app fechado" : "") : " · ligue o “Aviso no celular” abaixo para receber");
+}
+document.addEventListener("click", async ev => {
+  const p = ev.target.closest("[data-pdia]");
+  if (p) {
+    const v = parseInt(p.dataset.pdia, 10); db.settings.pesoDia = v;
+    if (!db.settings.pesoHora) db.settings.pesoHora = "07:30";
+    await persist(); renderPesoRem(); render();
+    toast(v < 0 ? "Lembrete de pesagem desligado" : "Lembrete de pesagem: toda " + DIAS_LONGOS[v] + (v === 0 || v === 6 ? "" : "-feira"));
+    return;
+  }
+  if (ev.target.closest("[data-pesorem]")) goSettings("pesoDias");
+});
+document.addEventListener("change", async ev => {
+  if (ev.target.id !== "pesoHora") return;
+  if (!/^\d{1,2}:\d{2}$/.test(ev.target.value)) { ev.target.value = db.settings.pesoHora || "07:30"; return; }
+  db.settings.pesoHora = ev.target.value; await persist(); renderPesoRem();
+});
+
+/* ---------- configuração inicial (primeiro uso) ---------- */
+const precisaSetup = () => !db.entries.length && !db.weights.length && !db.settings.setupDone && !Cloud.signedIn() && !Lock.enabled();
+async function setupFim(msg){ db.settings.setupDone = 1; await persist(); closeSheet(); render(); if (msg) toast(msg); }
+function setupInicial(passo){
+  const dots = n => '<div class="stdots" aria-hidden="true">' + [1, 2, 3].map(i => '<i class="' + (i <= n ? "on" : "") + '"></i>').join("") + '</div>';
+  const pular = '<div style="text-align:center;margin-top:8px"><button class="linkbtn" type="button" id="stSkip">Configurar depois</button></div>';
+  if (passo === 0) {
+    openSheet('<div class="stwelcome"><svg width="52" height="52" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="var(--ink)"/><circle cx="11" cy="11" r="2.4" fill="var(--paper)" opacity=".3"/><circle cx="21" cy="11" r="2.4" fill="var(--paper)" opacity=".5"/><circle cx="11" cy="21" r="2.4" fill="var(--paper)" opacity=".72"/><circle cx="21" cy="21" r="3.4" fill="var(--mark)"/></svg>' +
+      '<h2 id="sheetTitle">Bem-vindo ao Pontual</h2><p class="sub">Em um minuto o app fica pronto: o seu peso de partida, a sua meta e o dia da próxima aplicação.</p></div>' +
+      '<div class="sheet-actions"><button class="btn btn-primary" id="stGo" type="button">Começar</button></div>' +
+      (Cloud.enabled ? '<div class="sheet-actions"><button class="btn btn-ghost" id="stLogin" type="button">Já tenho conta: entrar</button></div>' : '') + pular);
+    const b = document.getElementById("sheetBody");
+    b.querySelector("#stGo").addEventListener("click", () => setupInicial(1));
+    const l = b.querySelector("#stLogin"); if (l) l.addEventListener("click", async () => { db.settings.setupDone = 1; await persist(); openAuth("in"); });
+    b.querySelector("#stSkip").addEventListener("click", () => setupFim(""));
+    return;
+  }
+  if (passo === 1) {
+    openSheet(dots(1) + '<h2 id="sheetTitle">Seu ponto de partida</h2><p class="sub">Daqui para frente o app mostra quanto você já perdeu.</p>' +
+      '<div class="two"><div class="field"><label class="eyebrow" for="stKg">Peso de hoje (kg)</label><input type="text" inputmode="decimal" id="stKg" maxlength="5" placeholder="00,0"></div>' +
+      '<div class="field"><label class="eyebrow" for="stCm">Altura (opcional)</label><input type="text" inputmode="decimal" id="stCm" maxlength="5" placeholder="1,70"></div></div>' +
+      '<div class="sheet-actions"><button class="btn btn-ghost" id="stNo" type="button">Pular</button><button class="btn btn-primary" id="stOk" type="button">Continuar</button></div>');
+    const b = document.getElementById("sheetBody");
+    b.querySelector("#stNo").addEventListener("click", () => setupInicial(2));
+    b.querySelector("#stOk").addEventListener("click", async () => {
+      const kg = numBR(b.querySelector("#stKg").value), cmTxt = b.querySelector("#stCm").value.trim(), cm = cmTxt ? parseAltura(cmTxt) : null;
+      if (kg === null || !(kg >= 20 && kg <= 400)) { toast("Informe um peso entre 20 e 400 kg"); return; }
+      if (cmTxt && cm === null) { toast("Altura entre 100 e 250 cm (ou 1 a 2,5 m)"); return; }
+      db.weights.push({ id: uid(), ts: Date.now(), kg: Math.round(kg * 10) / 10, u: Date.now() });
+      if (cm) db.settings.heightCm = cm;
+      await persist(); setupInicial(2);
+    });
+    setTimeout(() => { const i = document.getElementById("stKg"); if (i) i.focus(); }, 320);
+    return;
+  }
+  if (passo === 2) {
+    const cm = num(db.settings.heightCm), ref = cm ? Math.round(pesoDoImc(24.9, cm) * 10) / 10 : 0, p = pesoAtual();
+    openSheet(dots(2) + '<h2 id="sheetTitle">Sua meta</h2><p class="sub">Opcional. Com ela o app mostra quanto falta e comemora quando você chegar.</p>' +
+      '<div class="field"><label class="eyebrow" for="stGoal">Meta de peso (kg)</label><input type="text" inputmode="decimal" id="stGoal" maxlength="5" placeholder="opcional"></div>' +
+      (ref ? '<p class="note" style="margin:-4px 0 14px">Referência para ' + fmtAltura(cm) + ': até ' + kg1(ref) + ' kg é a faixa de peso adequado (IMC 24,9). <button class="linkbtn" type="button" id="stRef" style="padding:0;font-size:inherit">usar ' + kg1(ref) + ' kg</button></p>' : '') +
+      '<p class="note" style="margin:0 0 14px">Combine a meta com quem acompanha o seu tratamento.</p>' +
+      '<div class="sheet-actions"><button class="btn btn-ghost" id="stNo" type="button">Pular</button><button class="btn btn-primary" id="stOk" type="button">Continuar</button></div>');
+    const b = document.getElementById("sheetBody"), gi = b.querySelector("#stGoal");
+    const r = b.querySelector("#stRef"); if (r) r.addEventListener("click", () => { gi.value = kg1(ref); });
+    b.querySelector("#stNo").addEventListener("click", () => setupInicial(3));
+    b.querySelector("#stOk").addEventListener("click", async () => {
+      const g = numBR(gi.value);
+      if (gi.value.trim() === "") { setupInicial(3); return; }
+      if (g === null || !(g >= 20 && g <= 400)) { toast("A meta precisa ficar entre 20 e 400 kg"); return; }
+      if (p && g >= p.v) { toast("A meta precisa ficar abaixo do peso de hoje (" + kg1(p.v) + " kg)"); return; }
+      db.settings.goalKg = Math.round(g * 10) / 10; await persist(); setupInicial(3);
+    });
+    return;
+  }
+  // passo 3: dose e próxima aplicação
+  const amanha = new Date(); amanha.setDate(amanha.getDate() + 1); const hp = hourParts(); amanha.setHours(hp[0], hp[1], 0, 0);
+  openSheet(dots(3) + '<h2 id="sheetTitle">Sua aplicação</h2><p class="sub">Com isso o app lembra você no dia certo e sugere onde aplicar.</p>' +
+    '<div class="field"><label class="eyebrow">Dose atual</label><div class="chips" id="stDose">' + DOSES.map(d => '<button class="chip v" type="button" data-d="' + d + '" aria-pressed="' + (d == db.settings.dose) + '">' + doseTxt(d) + '</button>').join("") + '</div></div>' +
+    '<div class="field"><label class="eyebrow" for="stNext">Próxima aplicação</label><input type="datetime-local" id="stNext" value="' + localISO(amanha) + '"></div>' +
+    '<div class="sheet-actions"><button class="btn btn-ghost" id="stNo" type="button">Pular</button><button class="btn btn-primary" id="stOk" type="button">Concluir</button></div>');
+  const b = document.getElementById("sheetBody");
+  b.querySelector("#stDose").addEventListener("click", ev => { const c = ev.target.closest("[data-d]"); if (!c) return; b.querySelectorAll("#stDose .chip").forEach(x => x.setAttribute("aria-pressed", String(x === c))); });
+  b.querySelector("#stNo").addEventListener("click", () => setupFim("Tudo pronto. Os próximos passos ficam na tela Hoje."));
+  b.querySelector("#stOk").addEventListener("click", async () => {
+    const c = b.querySelector('#stDose [aria-pressed="true"]'), v = b.querySelector("#stNext").value, ts = v ? new Date(v).getTime() : NaN;
+    if (c) db.settings.dose = parseFloat(c.dataset.d);
+    if (!isNaN(ts) && ts > Date.now() - 6 * 3600000) { const d = new Date(ts); db.settings.next = ts; db.settings.hour = pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+    await setupFim("Tudo pronto! Ligue o lembrete em Ajustes para não esquecer.");
+  });
+}
+
+/* ---------- cartão de conquista para compartilhar (sem pesos absolutos, sem nome) ---------- */
+async function cartaoConquista(){
+  const P = perdaPeso(); if (!P || P.unico || !(P.delta < 0)) return null;
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"), F = "'Bricolage Grotesque', 'Archivo', system-ui, sans-serif", M = "'Martian Mono', ui-monospace, monospace";
+  g.fillStyle = "#E9ECE4"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#3B2CC4"; g.fillRect(0, 0, W, 18);
+  // logo
+  const lg = (x, y, s) => { g.fillStyle = "#161A2B"; g.beginPath(); g.roundRect ? g.roundRect(x, y, s, s, s * .28) : g.rect(x, y, s, s); g.fill();
+    [[.34, .34, .075, .3], [.66, .34, .075, .5], [.34, .66, .075, .72]].forEach(d => { g.globalAlpha = d[3]; g.fillStyle = "#E9ECE4"; g.beginPath(); g.arc(x + s * d[0], y + s * d[1], s * d[2], 0, 7); g.fill(); });
+    g.globalAlpha = 1; g.fillStyle = "#CFE035"; g.beginPath(); g.arc(x + s * .66, y + s * .66, s * .106, 0, 7); g.fill(); };
+  lg(90, 110, 84); g.fillStyle = "#161A2B"; g.font = "800 56px " + F; g.textBaseline = "middle"; g.fillText("Pontual", 196, 154);
+  g.textBaseline = "alphabetic"; g.textAlign = "center";
+  g.fillStyle = "#787F8E"; g.font = "600 30px " + M; g.fillText("MINHA EVOLUÇÃO", W / 2, 470);
+  g.fillStyle = "#0F6E5C"; g.font = "800 230px " + F; g.fillText(kg1(-P.delta), W / 2, 700);
+  g.fillStyle = "#161A2B"; g.font = "800 64px " + F; g.fillText("quilos a menos", W / 2, 800);
+  g.fillStyle = "#4A5060"; g.font = "500 40px " + F; g.fillText((P.tempo ? "em " + P.tempo : "desde o primeiro registro"), W / 2, 880);
+  if (P.goal) { const pct = Math.round(P.prog * 100);
+    g.fillStyle = "rgba(22,26,43,.14)"; g.beginPath(); g.roundRect ? g.roundRect(190, 980, 700, 26, 13) : g.rect(190, 980, 700, 26); g.fill();
+    g.fillStyle = P.chegou ? "#0F6E5C" : "#3B2CC4"; g.beginPath(); g.roundRect ? g.roundRect(190, 980, Math.max(26, 700 * P.prog), 26, 13) : g.rect(190, 980, 700 * P.prog, 26); g.fill();
+    g.fillStyle = "#161A2B"; g.font = "600 34px " + F; g.fillText(P.chegou ? "meta alcançada" : pct + "% do caminho até a meta", W / 2, 1066); }
+  g.fillStyle = "#787F8E"; g.font = "500 28px " + M; g.fillText("registrado no app Pontual", W / 2, 1250);
+  return await new Promise(r => c.toBlob(r, "image/png"));
+}
+async function compartilharConquista(){
+  const blob = await cartaoConquista(); if (!blob) { toast("Registre pelo menos duas pesagens para compartilhar"); return; }
+  const name = "pontual-conquista.png";
+  try {
+    const f = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "Minha evolução" }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  download(blob, name); toast("Imagem salva: só a perda e o tempo, sem o seu peso");
+}
+document.addEventListener("click", ev => { if (ev.target.closest("[data-share]")) compartilharConquista(); });
+
+/* ---------- avisos que abrem a pesagem; acessos pelo atalho do ícone ---------- */
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", ev => { if (ev.data && ev.data.tipo === "acao" && ev.data.acao === "pesar") openPesar(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pesagemLocalCheck(); });
+setInterval(() => { if (!document.hidden) pesagemLocalCheck(); }, 30000);
+
 /* ---------- início ---------- */
 (async function init(){
   db = normalizeDb(await Store.load());
@@ -3776,7 +4370,10 @@ document.addEventListener("click", ev => { if (ev.target.closest("#perdaMeta")) 
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented) closeSheet(); });
   startSW();
   document.getElementById("verNote").textContent = "versão " + APP_VERSION;
+  Nav.init();
   handleUrlAction();
+  if (precisaSetup()) setTimeout(() => { if (precisaSetup() && !document.body.classList.contains("sheet-open")) setupInicial(0); }, 450);
+  pesagemLocalCheck();
   Notifier.check(); setInterval(() => Notifier.check(), 30000);
   checkVersion(true);
   if (Cloud.signedIn()) { Cloud.sync("abertura"); Push.refresh(); }

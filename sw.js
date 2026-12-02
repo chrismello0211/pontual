@@ -3,7 +3,7 @@
    • quando há internet, a página vem sempre da rede (atualizações chegam sozinhas);
    • Firebase e APIs do Google nunca passam por aqui: login e sincronização vão direto à rede;
    • mostra os avisos de lembrete e abre o app quando a pessoa toca neles. */
-const CORE = 'pontual-core-v4';
+const CORE = 'pontual-core-v5';
 const FONT = 'pontual-fonts-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -66,18 +66,18 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Pontual', {
     body: d.body || '', tag: d.tag || 'pontual', icon: 'icon-192.png', badge: 'icon-192.png', renotify: true,
-    data: { url: d.url || './?acao=registrar' }
+    data: { url: (d.tag && String(d.tag).indexOf('pontual-peso') === 0) ? './?acao=pesar' : (d.url || './?acao=registrar') }
   }));
 });
 
-/* toque no aviso: foca o app (ou abre) e pede para registrar */
+/* toque no aviso: foca o app (ou abre) e abre o registro certo (aplicação ou pesagem) */
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || './';
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of all) {
-      if ('focus' in c) { await c.focus(); c.postMessage({ tipo: 'acao', acao: 'registrar' }); return; }
+      if ('focus' in c) { await c.focus(); c.postMessage({ tipo: 'acao', acao: /acao=pesar/.test(url) ? 'pesar' : 'registrar' }); return; }
     }
     await self.clients.openWindow(url);
   })());
