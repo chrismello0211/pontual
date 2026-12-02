@@ -83,6 +83,8 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   d = await dev(browser, seed(BASE_W));
   await d.page.click('#pesoHome [data-pesar]'); await d.page.waitForSelector('#wSave'); await sleep(320);
   ok('abre com o último peso já preenchido e a data de hoje', await d.page.inputValue('#wVal') === '94,6' && await d.page.inputValue('#wDate') === '2026-10-15');
+  ok('+ e − não dão zoom de toque duplo (touch-action: manipulation)', await d.page.evaluate(() => ['#wMinus', '#wPlus', '#wVal'].every(q => getComputedStyle(document.querySelector(q)).touchAction === 'manipulation')));
+  ok('o zoom de pinça continua liberado na página', await d.page.evaluate(() => !/user-scalable=no|maximum-scale=1(?![0-9])/.test(document.querySelector('meta[name=viewport]').content)));
   for (let i = 0; i < 3; i++) await d.page.click('#wMinus');
   ok('− três vezes: 94,3 e "−0,3 kg desde a última pesagem"', await d.page.inputValue('#wVal') === '94,3' && /−0,3 kg desde a última pesagem/.test(await txt(d.page, '#wDiff')));
   await d.page.fill('#wVal', '10'); await d.page.click('#wSave');

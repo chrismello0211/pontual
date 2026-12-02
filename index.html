@@ -580,6 +580,8 @@ body.curtain #fview,html[data-locked="1"] #fview{visibility:hidden}
 /* contraste: rótulo do bloco de perda e chip violeta selecionado no tema escuro */
 .perda .eyebrow{color:var(--ink-2)}
 html[data-theme="dark"] .chip.v[aria-pressed="true"]{color:#0F1220}
+/* toques rápidos (ex.: + e − do peso) não viram zoom de toque duplo no iPhone; o zoom de pinça continua */
+button, [role="button"], [role="switch"], [role="tab"], .chip, .rchip, a, label, input, select, textarea, .wstep, .pth{touch-action:manipulation}
 /* alvos de toque (mínimo de 44 px de área tocável) */
 .icon-btn{width:44px;height:44px}
 .btn-sm{min-height:44px}
@@ -2212,7 +2214,7 @@ window.addEventListener("online", () => { if (Cloud.signedIn()) Cloud.sync("onli
 /* =====================================================
    12. DATA PREVISTA, LEMBRETES, VOLUME DA DOSE, PONTUALIDADE
    ===================================================== */
-const APP_VERSION = '2026.12.02.2'; /*v*/
+const APP_VERSION = '2026.12.02.3'; /*v*/
 const dayStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const calDays = ts => Math.round((dayStart(ts) - dayStart(Date.now())) / DAY);     // 0 = hoje, 1 = amanhã, -1 = ontem
 const pad2 = n => String(n).padStart(2, "0");
