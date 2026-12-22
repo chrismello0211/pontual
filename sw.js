@@ -3,7 +3,7 @@
    • quando há internet, a página vem sempre da rede (atualizações chegam sozinhas);
    • Firebase e APIs do Google nunca passam por aqui: login e sincronização vão direto à rede;
    • mostra os avisos de lembrete e abre o app quando a pessoa toca neles. */
-const CORE = 'pontual-core-v5';
+const CORE = 'pontual-core-v6';
 const FONT = 'pontual-fonts-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 

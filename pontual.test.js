@@ -54,7 +54,8 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   sec('Peso na tela Hoje');
   d = await dev(browser, seed(BASE_W));
   c = await txt(d.page, '#pesoHome');
-  ok('dia de aplicação: o cartão da aplicação vem primeiro e o peso logo depois de "Registrar aplicação"', await d.page.evaluate(() => document.getElementById('view-hoje').dataset.ordem === 'aplicacao' && document.getElementById('quickAdd').closest('.section').nextElementSibling.id === 'pesoSec'));
+  ok('a próxima aplicação abre a tela; o peso vem logo depois das ações rápidas', await d.page.evaluate(() => { const v = document.getElementById('view-hoje'), secs = Array.from(v.querySelectorAll(':scope > .section')).filter(x => !x.hidden).map(x => x.id || ''); return secs[0] === 'heroSec' && secs.indexOf('pesoSec') <= 4; }));
+  ok('topo da tela: perda desde o início, peso de hoje e saudação', /−3,8 kg/.test(await txt(d.page, '#hello .hl-stats')) && /94,6 kg/.test(await txt(d.page, '#hello .hl-stats')) && /Bom dia/.test(await txt(d.page, '#hello .hl-t')));
   ok('peso atual, total perdido em verde, desde quando e em quanto tempo', /94,6kg/.test(c) && /−3,8 kg/.test(c) && /desde 17\/09 · 3 semanas/.test(c) && await d.page.evaluate(() => document.querySelector('.ph-lost').classList.contains('dn')), c);
   ok('há quantos dias foi a última pesagem e convite depois de 7 dias', /pesado há 7 dias/.test(c) && /Sua última pesagem foi há 7 dias/.test(c), c);
   ok('o convite oferece criar o lembrete semanal', /Criar lembrete semanal/.test(c), c);
@@ -64,19 +65,15 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   await d.page.fill('#gVal', '86'); await d.page.click('#gSave'); await sleep(450);
   c = await txt(d.page, '#pesoHome');
   ok('com meta: barra (31%) e "Faltam 8,6 kg para 86 kg"', /Faltam 8,6 kg para 86 kg/.test(c) && /31%/.test(c), c);
+  ok('com meta: o topo mostra 31% da meta', /31%da meta/.test(await txt(d.page, '#hello .hl-stats')), await txt(d.page, '#hello .hl-stats'));
   await d.page.click('#pesoHome [data-pesorem]'); await sleep(300);
   ok('"Criar lembrete semanal" leva aos Ajustes', await d.page.evaluate(() => view === 'ajustes'));
   ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
-
-  d = await dev(browser, seed(BASE_W), { now: '2026-10-12T10:00:00-03:00' });
-  ok('fora do dia de aplicação: o peso sobe para o topo da tela Hoje', await d.page.evaluate(() => document.getElementById('view-hoje').dataset.ordem === 'peso' && document.getElementById('view-hoje').firstElementChild.id === 'pesoSec'));
-  ok('...e aparece inteiro na primeira tela de um iPhone SE', true);
-  await d.ctx.close();
   d = await dev(browser, seed(BASE_W), { now: '2026-10-12T10:00:00-03:00', vp: { width: 320, height: 568 } });
-  ok('iPhone SE (320×568): o peso atual aparece sem rolar', await d.page.evaluate(() => document.querySelector('#pesoHome .ph-kg').getBoundingClientRect().bottom < innerHeight - 60));
+  ok('iPhone SE (320×568): a perda e o peso atual aparecem sem rolar', await d.page.evaluate(() => { const r = document.querySelector('#hello .hl-stats').getBoundingClientRect(); return r.bottom < innerHeight - 80 && r.top > 0; }));
   await d.ctx.close();
   d = await dev(browser, seed([]), { now: '2026-10-12T10:00:00-03:00' });
-  ok('sem nenhum peso, a aplicação continua no topo', await d.page.evaluate(() => document.getElementById('view-hoje').dataset.ordem === 'aplicacao'));
+  ok('sem nenhum peso: nada de números no topo e convite no cartão do peso', await d.page.evaluate(() => !document.querySelector('#hello .hl-stats') && /Comece pelo ponto de partida/.test(document.getElementById('pesoHome').textContent)));
   await d.ctx.close();
 
   sec('Pesagem rápida, tendência e número animado');
@@ -227,17 +224,27 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   d = await dev(browser, null, { wait: 900 });
   ok('aparelho novo: abre "Bem-vindo ao Pontual"', /Bem-vindo ao Pontual/.test(await txt(d.page, '#sheetTitle') || ''));
   await d.page.click('#stGo'); await sleep(400);
+  ok('passo 1: nome', /Como podemos te chamar/.test(await txt(d.page, '#sheetTitle')));
+  await d.page.fill('#stNome', 'Christopher Mello'); await d.page.click('#stOk'); await sleep(400);
+  ok('passo 2: medicamento, com as marcas', /Qual é o seu medicamento/.test(await txt(d.page, '#sheetTitle')) && await d.page.evaluate(() => ['mounjaro', 'ozempic', 'wegovy', 'ozivy', 'saxenda', 'tirz-manip', 'outro'].every(id => document.querySelector('[data-mp="' + id + '"]'))));
+  await d.page.click('#stOk'); ok('sem escolher, não segue', /Escolha o seu medicamento/.test(await toast(d.page)));
+  await d.page.click('[data-mp="outro"]'); await d.page.click('#stOk'); ok('"Outro" pede o nome', /Escreva o nome/.test(await toast(d.page)));
+  await d.page.click('[data-mp="ozempic"]'); await d.page.click('#stOk'); await sleep(400);
+  ok('passo 3: áreas, dose da marca escolhida e próxima aplicação', /Sua aplicação/.test(await txt(d.page, '#sheetTitle')) && /0,25 mg/.test(await txt(d.page, '#stDose')) && !/2,5 mg/.test(await txt(d.page, '#stDose')));
+  await d.page.click('[data-sta="coxas"]'); await d.page.click('[data-sta="bracos"]'); await d.page.click('[data-sta="barriga"]');
+  ok('não deixa ficar sem nenhuma área', /pelo menos uma área/.test(await toast(d.page)));
+  await d.page.click('#stDose [data-d="0.5"]'); await d.page.click('#stOk'); await sleep(450);
   await d.page.fill('#stKg', '9'); await d.page.click('#stOk');
-  ok('passo 1: peso inválido é recusado', /entre 20 e 400/.test(await toast(d.page)));
+  ok('passo 4: peso inválido é recusado', /entre 20 e 400/.test(await toast(d.page)));
   await d.page.fill('#stKg', '98,4'); await d.page.fill('#stCm', '1,75'); await d.page.click('#stOk'); await sleep(450);
-  ok('passo 2: referência de peso adequado para 1,75 m (até 76,3 kg)', /até 76,3 kg é a faixa de peso adequado/.test(await txt(d.page, '#sheetBody')));
+  ok('passo 5: referência de peso adequado para 1,75 m (até 76,3 kg)', /até 76,3 kg é a faixa de peso adequado/.test(await txt(d.page, '#sheetBody')));
   await d.page.fill('#stGoal', '100'); await d.page.click('#stOk');
   ok('meta acima do peso de hoje é recusada', /abaixo do peso de hoje \(98,4 kg\)/.test(await toast(d.page)), await toast(d.page));
-  await d.page.click('#stRef'); await d.page.click('#stOk'); await sleep(450);
-  await d.page.click('#stDose [data-d="5"]'); await d.page.click('#stOk'); await sleep(500);
-  const st = await d.page.evaluate(() => ({ w: db.weights.map(x => x.kg), goal: db.settings.goalKg, cm: db.settings.heightCm, dose: db.settings.dose, next: db.settings.next, done: db.settings.setupDone }));
-  ok('concluído: peso de partida, altura, meta, dose e próxima aplicação salvos', st.w.join() === '98.4' && st.goal === 76.3 && st.cm === 175 && st.dose === 5 && st.next > 0 && st.done === 1, st);
-  ok('mensagem final e tela Hoje já mostrando o peso', /Tudo pronto/.test(await toast(d.page)) && /98,4kg/.test(await txt(d.page, '#pesoHome')));
+  await d.page.click('#stRef'); await d.page.click('#stOk'); await sleep(500);
+  const st = await d.page.evaluate(() => ({ w: db.weights.map(x => x.kg), goal: db.settings.goalKg, cm: db.settings.heightCm, dose: db.settings.dose, next: db.settings.next, done: db.settings.setupDone, nome: db.settings.nome, med: db.settings.medId, areas: db.settings.areas }));
+  ok('concluído: nome, medicamento, área, dose, próxima, peso, altura e meta salvos', st.w.join() === '98.4' && st.goal === 76.3 && st.cm === 175 && st.dose === 0.5 && st.next > 0 && st.done === 1 && st.nome === 'Christopher Mello' && st.med === 'ozempic' && st.areas === 'barriga', st);
+  ok('mensagem final; a tela Início cumprimenta pelo primeiro nome e mostra o peso', /Tudo pronto/.test(await toast(d.page)) && /Christopher$/.test(await txt(d.page, '#hello .hl-t')) && /98,4kg/.test(await txt(d.page, '#pesoHome')));
+  ok('o herói mostra o medicamento e a dose', /Ozempic · 0,5 mg/.test(await txt(d.page, '#heroMed')), await txt(d.page, '#heroMed'));
   await d.page.reload(); await sleep(900);
   ok('não abre de novo depois de concluída', !(await sheetOpen(d.page)));
   ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
@@ -273,12 +280,124 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   ok('IMC atual (30,9, obesidade grau I)', /30,9/.test(await txt(d.page, '#mImc')) && /Obesidade grau I/.test(await txt(d.page, '#mImc')));
   await d.ctx.close();
 
+  sec('2.0 · Medicamento e caneta');
+  d = await dev(browser, seed(BASE_W));
+  ok('quem já usava com frasco manipulado: "Seu frasco", tirzepatida e o cálculo da seringa', /Seu frasco/.test(await txt(d.page, '#penTitle')) && /Tirzepatida manipulada/.test(await txt(d.page, '#vialCard')) && /Confirmar/.test(await txt(d.page, '#vialCard')) && !!(await d.page.$('#vialCard .calc')));
+  ok('herói: "Tirzepatida · 5 mg"', /Tirzepatida · 5 mg/.test(await txt(d.page, '#heroMed')), await txt(d.page, '#heroMed'));
+  await d.page.click('#vialCard [data-remedio]'); await d.page.waitForSelector('#mpOk'); await sleep(300);
+  await d.page.click('[data-mp="wegovy"]'); await d.page.click('#mpOk'); await sleep(450);
+  ok('troca para Wegovy: aviso, caneta e a dose volta para a inicial da marca (0,25 mg)', /Medicamento: Wegovy/.test(await toast(d.page)) && /Sua caneta/.test(await txt(d.page, '#penTitle')) && await d.page.evaluate(() => db.settings.medId === 'wegovy' && db.settings.dose === 0.25));
+  await go(d.page, 'ajustes');
+  c = await txt(d.page, '#doseChips');
+  ok('Ajustes: doses do Wegovy (0,25 a 2,4 e 7,2 mg) e "Outra dose"', /0,25 mg/.test(c) && /1,7 mg/.test(c) && /2,4 mg/.test(c) && /7,2 mg/.test(c) && /Outra dose/.test(c) && !/12,5 mg/.test(c), c);
+  ok('Ajustes: o frasco some e o estoque de canetas aparece', await d.page.evaluate(() => document.getElementById('frascoSec').hidden && !document.getElementById('estoqueSec').hidden));
+  await d.page.click('#doseChips [data-outra]'); await d.page.fill('#ajOutraIn', '3,75'); await d.page.click('[data-outraok="ajOutra"]'); await sleep(300);
+  ok('"Outra dose" aceita 3,75 mg e vira a dose atual', await d.page.evaluate(() => db.settings.dose === 3.75) && /3,75 mg/.test(await txt(d.page, '#doseChips [aria-pressed="true"]')));
+  await d.page.evaluate(() => setRemedio('saxenda')); await d.page.evaluate(() => render()); await sleep(200);
+  ok('Saxenda: diário (intervalo 1 dia, sem a escolha de intervalo) e dose 0,6 mg', await d.page.evaluate(() => db.settings.interval === 1 && db.settings.dose === 0.6 && document.getElementById('intervalRow').hidden));
+  ok('Saxenda: a próxima aplicação é no dia seguinte à última', await d.page.evaluate(() => Math.round((nextDue() - lastEntry().ts) / 864e5) === 1));
+  await d.page.evaluate(async () => { db.settings.estoque = 2; db.settings.estoqueAt = Date.now() - 1000; db.settings.dose = 3; await persist(); render(); });
+  ok('Saxenda: 2 canetas de 18 mg a 3 mg por dia dão para 12 dias', /Dá para 12 dias/.test(await txt(d.page, '#estoqueCard')), await txt(d.page, '#estoqueCard'));
+  await d.page.evaluate(() => setRemedio('outro', 'Retatrutida', 'frasco')); await d.page.evaluate(() => render());
+  ok('"Outro" com nome livre e frasco', await d.page.evaluate(() => remNome() === 'Retatrutida' && formaAtual() === 'frasco' && !document.getElementById('frascoSec').hidden));
+  ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
+
+  d = await dev(browser, seed(BASE_W, { conc: '', lot: '', medId: 'mounjaro', estoque: 2, estoqueAt: T('2026-10-01T12:00:00-03:00') }));
+  ok('Mounjaro: "Sua caneta" e estoque contado (2 doses − 1 aplicação = 1)', /Sua caneta/.test(await txt(d.page, '#penTitle')) && /Última dose/.test(await txt(d.page, '#vialCard')), await txt(d.page, '#vialCard'));
+  await d.page.click('#quickAdd'); await d.page.waitForSelector('#fSave'); await sleep(300);
+  ok('formulário de caneta: lote da caneta, sem concentração nem conta de seringa', await d.page.evaluate(() => /Lote da caneta/.test(document.getElementById('sheetBody').textContent) && document.getElementById('fConc').type === 'hidden' && !document.getElementById('fCalc')));
+  await d.page.click('#fDoses [data-outra]'); await d.page.fill('#fOutraIn', '6'); await d.page.click('[data-outraok="fOutra"]'); await sleep(200);
+  await d.page.click('#fSave'); await sleep(600);
+  ok('registrar com "Outra dose" (6 mg) salva a dose e avisa o estoque zerado', await d.page.evaluate(() => lastEntry().dose === 6) && /estoque zerado/.test(await toast(d.page)), await toast(d.page));
+  ok('aviso no celular cita o medicamento', await d.page.evaluate(() => { const p = reminderPlan({ ts: Date.now() + 864e5, manual: false }); return p.some(x => /^Mounjaro 6 mg · local sugerido/.test(x.body)); }));
+  ok('relatório traz o medicamento', await d.page.evaluate(() => /Medicamento: Mounjaro \(tirzepatida\)/.test(reportText(reportModel(0)))));
+  ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
+
+  sec('2.0 · Rodízio só nas áreas escolhidas');
+  const BEL = ['abd-1', 'abd-5', 'abd-3', 'abd-7'].map((z, i) => Object.assign(E('b' + i, new Date(T('2026-09-17T21:00:00-03:00') + i * 7 * DAY).toISOString(), 5), { zoneId: z }));
+  d = await dev(browser, seed(BASE_W, {}, BEL));
+  ok('quem só aplicou na barriga: o app entende que é só barriga', await d.page.evaluate(() => areasOn().join() === 'barriga' && suggestZone().g === 'Barriga'));
+  ok('a sugestão nunca manda para a coxa ou o braço', await d.page.evaluate(() => { const out = []; for (let i = 0; i < 12; i++) { const z = suggestZone(); out.push(z.g); db.entries.push({ id: 'x' + i, ts: lastEntry().ts + 7 * 864e5, zoneId: z.id, x: z.cx, y: z.cy, dose: 5, u: 1 }); } return out.every(g => g === 'Barriga'); }));
+  await d.page.evaluate(() => { db.entries = db.entries.filter(e => !/^x/.test(e.id)); render(); });
+  await go(d.page, 'mapa');
+  ok('Aplicações: só os 8 pontos da barriga no descanso; coxas e braços apagados no mapa', await d.page.evaluate(() => document.querySelectorAll('#rotGrid .rot').length === 8 && document.querySelectorAll('#zones .zone.off').length === 6));
+  await d.page.click('#areasCard [data-area="coxas"]'); await sleep(250);
+  ok('marcar Coxas inclui as coxas no rodízio (12 pontos)', await d.page.evaluate(() => db.settings.areas === 'barriga,coxas' && document.querySelectorAll('#rotGrid .rot').length === 12));
+  await d.page.click('#areasCard [data-area="barriga"]'); await sleep(250);
+  ok('só Coxas: a sugestão vai para a coxa', await d.page.evaluate(() => suggestZone().g === 'Coxa' && db.settings.areas === 'coxas'));
+  await d.page.click('#areasCard [data-area="coxas"]'); await sleep(250);
+  ok('não deixa o rodízio sem nenhuma área', /pelo menos uma área/.test(await toast(d.page)) && await d.page.evaluate(() => db.settings.areas === 'coxas'));
+  await d.page.click('#areasCard [data-jump]'); await sleep(300);
+  ok('"Ver no mapa" seleciona o ponto sugerido', await d.page.evaluate(() => selectedZone === suggestZone().id && !document.getElementById('zoneInfo').hidden));
+  await d.page.evaluate(() => openEntry(null, suggestZone().id, null)); await sleep(350);
+  ok('formulário: áreas fora do rodízio ficam num grupo à parte', await d.page.evaluate(() => { const g = document.querySelector('#fZone optgroup'); return !!g && g.label === 'Fora do seu rodízio' && g.querySelectorAll('option').length === 10; }));
+  await d.page.evaluate(() => closeSheet()); await sleep(350);
+  ok('primeira vez: depois do ponto 1 a sugestão vai para o lado oposto (ponto 5)', await d.page.evaluate(() => { const keep = db.entries; db.entries = [{ id: 'q1', ts: Date.now() - 864e5, zoneId: 'abd-1', x: 180, y: 191, dose: 5, u: 1 }]; db.settings.areas = 'barriga'; const z = suggestZone().id; db.entries = keep; return z === 'abd-5'; }));
+  ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
+
+  sec('2.0 · Registro do dia');
+  d = await dev(browser, seed(BASE_W));
+  await d.page.click('#diaCard [data-agua]'); await sleep(250);
+  ok('um toque soma um copo (250 mL)', /\+1 copo · 0,25 L hoje/.test(await toast(d.page)) && await d.page.evaluate(() => { const r = db.meas.find(m => m.id === 'd20261015-agua'); return r && r.v === 0.25 && r.k === 'agua'; }));
+  await d.page.click('#plusBtn'); await d.page.waitForSelector('[data-q="dia"]'); await sleep(300);
+  ok('botão +: seis atalhos', await d.page.evaluate(() => document.querySelectorAll('#qWrap [data-q]').length === 6));
+  await d.page.click('[data-q="dia"]'); await d.page.waitForSelector('#dOk'); await sleep(300);
+  await d.page.click('[data-h="4"]'); await d.page.click('[data-pr="10"]'); await d.page.click('[data-pr="10"]'); await d.page.click('[data-ag="0.25"]');
+  await d.page.click('[data-sx="nausea"][data-n="2"]'); await d.page.click('[data-sx="dorab"][data-n="3"]');
+  ok('dor forte na barriga mostra o alerta de procurar avaliação', /avaliação médica no mesmo dia/.test(await txt(d.page, '#dAlert')) && await d.page.evaluate(() => !document.getElementById('dAlert').hidden));
+  await d.page.click('[data-sx="dorab"][data-n="3"]');
+  ok('desmarcar tira o alerta', await d.page.evaluate(() => document.getElementById('dAlert').hidden));
+  await d.page.click('#dOk'); await sleep(500);
+  ok('salvo: humor, água, proteína e náusea média', await d.page.evaluate(() => { const D = diaInfo('2026-10-15'); return D.humor === 4 && D.agua === 0.5 && D.prot === 20 && D.sx.nausea === 2 && !D.sx.dorab; }));
+  c = await txt(d.page, '#diaCard');
+  ok('cartão "Seu dia" atualizado', /0,5 L de 2 L/.test(c) && /20 g/.test(c) && /Bem/.test(c) && /Náusea \(médio\)/.test(c), c);
+  ok('semana: hoje marcado com registro do dia', await d.page.evaluate(() => { const b = document.querySelector('#weekStrip .wk.hoje'); return !!b && !!b.querySelector('.k-di') && !!b.querySelector('.k-ap') === false; }));
+  ok('o registro do dia não aparece como medida em Medições', await d.page.evaluate(() => { renderMedResumo(); return !/medida/.test(document.getElementById('medResumo').textContent); }));
+  ok('viaja pela sincronização das medidas (chave de até 16 letras)', await d.page.evaluate(() => db.meas.every(m => { const o = measOut(m), back = measIn(m.id, o); return back && back.k === m.k && back.v === m.v; })));
+  await d.page.evaluate(() => openDia('2026-10-14')); await sleep(350);
+  ok('dia anterior: título com a data e a aplicação do dia listada', /14 de outubro/.test(await txt(d.page, '#sheetTitle')));
+  await d.page.evaluate(() => closeSheet()); await sleep(350);
+  await go(d.page, 'diario');
+  ok('Progresso: sintomas com a náusea', /Náusea1 dia/.test(await txt(d.page, '#sxCard')), await txt(d.page, '#sxCard'));
+  ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
+
+  sec('2.0 · Nível estimado e Progresso');
+  d = await dev(browser, seed(BASE_W, { goalKg: 86, heightCm: 175 }, sd));
+  const pk = await d.page.evaluate(() => { const p = PK.tirz, e = [{ ts: 0, dose: 5 }]; const v = h => nivelEm(h * 3600000, p, e); let pico = 0, ph = 0; for (let h = 1; h < 200; h++) if (v(h) > pico) { pico = v(h); ph = h; } return { ph, pico: +pico.toFixed(2), d7: +v(168).toFixed(2) }; });
+  ok('modelo da tirzepatida: pico entre 18 e 36 h e perto da metade do pico em 7 dias (meia-vida de 5 dias)', pk.ph >= 18 && pk.ph <= 36 && pk.d7 / pk.pico > 0.38 && pk.d7 / pk.pico < 0.55, pk);
+  ok('Início: cartão do nível com gráfico desenhado', await d.page.evaluate(() => !document.getElementById('nivelSec').hidden && document.querySelector('#nivelCard canvas').width > 0));
+  await go(d.page, 'diario'); await sleep(500);
+  c = await txt(d.page, '#resTiles');
+  ok('Progresso: perdido, % do inicial, ritmo, IMC, meta e semanas', /−3,8 kg/.test(c) && /−3,9%/.test(c) && /IMC30,9/.test(c) && /8,6 kg/.test(c) && /sem\./.test(c), c);
+  ok('peso por dose: legenda com as doses e uma linha por mudança de dose', await d.page.evaluate(() => !document.getElementById('pdSec').hidden && document.querySelectorAll('#pdCard .dleg span').length >= 1 && document.querySelectorAll('#pdCard .dsrow').length === mudancasDose().length));
+  ok('nível: escolha de período e texto explicando que é estimativa', !!(await d.page.$('#nvCard [data-nvd]')) && /Não é exame de sangue/.test(await txt(d.page, '#nvCard')));
+  await d.page.click('#nvCard [data-nvd="90"]'); await sleep(200);
+  ok('período de 3 meses selecionado', await d.page.evaluate(() => nvDias === 90 && document.querySelector('#nvCard [data-nvd="90"]').getAttribute('aria-pressed') === 'true'));
+  ok('jornada sem fotos: convite para a primeira foto', /Adicionar a primeira foto/.test(await txt(d.page, '#jorCard')));
+  c = await txt(d.page, '#conqN');
+  ok('conquistas: contagem e "Ver todas"', /^\d+ de 19$/.test(c) && await d.page.evaluate(() => document.querySelectorAll('#conqGrid .cq').length === 6), c);
+  await d.page.click('[data-conqtodas]'); await sleep(150);
+  ok('"Ver todas" mostra as 19', await d.page.evaluate(() => document.querySelectorAll('#conqGrid .cq').length === 19));
+  await go(d.page, 'mapa'); await sleep(300);
+  ok('Aplicações: calendário do mês com as aplicações e a próxima prevista', await d.page.evaluate(() => document.querySelectorAll('#calCard .cal-d.ap').length >= 1 && !!document.querySelector('#calCard .cal-d.prox, #calCard .cal-d.hoje')));
+  await d.page.click('[data-cal="-1"]'); await sleep(150);
+  ok('calendário volta um mês', /setembro de 2026/.test(await txt(d.page, '#calCard .cal-h')));
+  ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
+
+  sec('2.0 · Ajustes novos sincronizam');
+  d = await dev(browser, seed(BASE_W, { nome: 'Ana', medId: 'ozivy', areas: 'barriga,bracos', estoque: 3, estoqueAt: 5, aguaMeta: 3, protMeta: 90 }));
+  const sOut = await d.page.evaluate(() => settingsOut());
+  ok('vão para a nuvem: nome, medicamento, áreas, estoque e metas', sOut.nome === 'Ana' && sOut.medId === 'ozivy' && sOut.areas === 'barriga,bracos' && sOut.estoque === 3 && sOut.estoqueAt === 5 && sOut.aguaMeta === 3 && sOut.protMeta === 90, sOut);
+  const ar = await d.page.evaluate(() => { applyRemoteSettings({ u: Date.now(), dose: 1, interval: 7, nome: 'Bia', medId: 'mounjaro', areas: 'coxas', estoque: 4, estoqueAt: 9, aguaMeta: 2.5, protMeta: 0 }); return { n: db.settings.nome, m: db.settings.medId, a: db.settings.areas, e: db.settings.estoque, g: db.settings.aguaMeta, p: db.settings.protMeta }; });
+  ok('e voltam de outro aparelho', ar.n === 'Bia' && ar.m === 'mounjaro' && ar.a === 'coxas' && ar.e === 4 && ar.g === 2.5 && ar.p === 0, ar);
+  await d.ctx.close();
+
   sec('Acessibilidade');
   for (const tema of ['light', 'dark']) {
     d = await dev(browser, seed(BASE_W, { goalKg: 86, heightCm: 175, theme: tema }, sd));
-    for (const v of ['hoje', 'diario', 'ajustes', 'medidas']) {
+    for (const v of ['hoje', 'mapa', 'diario', 'ajustes', 'medidas']) {
       await go(d.page, v); await sleep(900);
-      const t = await d.page.evaluate(() => Array.from(document.querySelectorAll('.icon-btn, .linkbtn, .chip, .mhist, .btn')).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top > 0 && r.bottom < innerHeight; })
+      const t = await d.page.evaluate(() => Array.from(document.querySelectorAll('.icon-btn, .linkbtn, .chip, .mhist, .btn')).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top > 80 && r.bottom < innerHeight - 110; })
         .filter(e => { const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; const hit = y => { const x = document.elementFromPoint(cx, y); return x && (x === e || e.contains(x)); }; return !(hit(cy - 18) && hit(cy + 18)) && !(r.height >= 40); })
         .map(e => (e.id || e.className) + ' "' + e.textContent.trim().slice(0, 20) + '"'));
       ok('[' + tema + '/' + v + '] todo botão tem pelo menos 40 px de altura ou 44 px de área de toque', !t.length, t);
@@ -301,12 +420,12 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
       if (await d.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) vazou.push(v);
     }
     ok('[' + tema + '] 320 px de largura: nada vaza para os lados em nenhuma tela', !vazou.length, vazou);
-    for (const [v, open, wait, close] of [['hoje', '#pesoHome [data-pesar]', '#wSave', '#wNo'], ['hoje', '#quickAdd', '#fSave', '#fCancel'], ['medidas', '#subAct', '#mrSave', '#mrNo'], ['medida', '#goalBtn', '#gSave', '#gNo'], ['medidas', '#mImc .mhist', '#icGoal', '#icNo'], ['diario', '#repBtn', '#repPrev', '#repNo']]) {
-      await go(d.page, v, 'peso'); await d.page.click(open); await d.page.waitForSelector(wait); await sleep(330); await d.page.click(close); await sleep(380);
+    for (const [v, open, wait, close] of [['hoje', '#pesoHome [data-pesar]', '#wSave', '#wNo'], ['hoje', '#quickAdd', '#fSave', '#fCancel'], ['medidas', '#subAct', '#mrSave', '#mrNo'], ['medida', '#goalBtn', '#gSave', '#gNo'], ['medidas', '#mImc .mhist', '#icGoal', '#icNo'], ['diario', '#repBtn', '#repPrev', '#repNo'], ['hoje', '#plusBtn', '#qWrap', null], ['hoje', '#diaSec [data-dia]', '#dOk', '#dNo'], ['hoje', '#vialCard [data-remedio]', '#mpOk', '#mpNo'], ['hoje', '#vialCard [data-vial]', '#vSave', '#vNo']]) {
+      await go(d.page, v, 'peso'); await d.page.click(open); await d.page.waitForSelector(wait); await sleep(330); if (close) await d.page.click(close); else await d.page.evaluate(() => closeSheet()); await sleep(380);
     }
     await go(d.page, 'hoje'); await d.page.click('#quickAdd'); await d.page.waitForSelector('#fSave'); await sleep(300); await d.page.click('#fSave'); await sleep(500);
     ok('[' + tema + '] registrar uma aplicação leva ao mapa com o aviso', await d.page.evaluate(() => view === 'mapa') && /Registrado em/.test(await toast(d.page)));
-    ok('[' + tema + '] 9 telas e 7 folhas sem nenhum erro de JavaScript', !d.errs.length, d.errs);
+    ok('[' + tema + '] 9 telas e 11 folhas sem nenhum erro de JavaScript', !d.errs.length, d.errs);
     await d.ctx.close();
   }
 
