@@ -208,16 +208,26 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   ok('atalho do ícone "Registrar peso" (?acao=pesar) abre a pesagem', !!(await d.page.$('#wSave')) && !/acao=/.test(d.page.url()));
   await d.ctx.close();
   if (fs.existsSync(SW)) {
-    const hs = {}, shown = [], posted = [];
-    const sb = { self: { addEventListener: (t, f) => { hs[t] = f; }, skipWaiting: async () => {}, registration: { showNotification: async (t, o) => shown.push({ t, o }) }, clients: { claim: async () => {}, openWindow: async () => {}, matchAll: async () => [{ focus: async () => {}, postMessage: x => posted.push(x) }] } },
-      location: { origin: 'https://x' }, caches: { open: async () => ({}), keys: async () => [] }, fetch: async () => ({}), Response: { error: () => ({}) }, URL, Promise, setTimeout, clearTimeout };
-    vm.runInNewContext(fs.readFileSync(SW, 'utf8'), sb);
+    const hs = {}, shown = [], posted = [], focou = [], abriu = [], apagou = []; let janelas = [];
+    const jan = (nome, url) => ({ url, focus: async () => { focou.push(nome); }, postMessage: x => posted.push(x) });
+    let nucleo = '';
+    const sb = { self: { addEventListener: (t, f) => { hs[t] = f; }, skipWaiting: async () => {}, registration: { scope: 'https://x/pontual/', showNotification: async (t, o) => shown.push({ t, o }) }, clients: { claim: async () => {}, openWindow: async u => abriu.push(u), matchAll: async () => janelas } },
+      location: { origin: 'https://x' }, caches: { open: async () => ({}), keys: async () => ['tg-v11.53.0', 'tg-gifs-v1', 'taura-2026.12.23.3', 'domino-v5', 'caca-v5', 'mergulho-v2026.12.21', 'pontual-core-v1', 'pontual-core-v6', 'pontual-fonts-v1', nucleo], delete: async n => apagou.push(n) }, fetch: async () => ({}), Response: { error: () => ({}) }, URL, Promise, setTimeout, clearTimeout };
+    const fonteSw = fs.readFileSync(SW, 'utf8'); nucleo = fonteSw.match(/CORE = '([^']+)'/)[1];
+    vm.runInNewContext(fonteSw, sb);
     let pend; const wu = p => { pend = p; };
     hs.push({ data: { json: () => ({ title: 'Dia de pesagem', body: 'x', tag: 'pontual-peso-1', url: './?acao=registrar' }) }, waitUntil: wu }); await pend;
     hs.push({ data: { json: () => ({ title: 'Hora da aplicação', body: 'y', tag: 'pontual-1-hora', url: './?acao=registrar' }) }, waitUntil: wu }); await pend;
     ok('service worker: aviso de pesagem abre a pesagem; o da aplicação, o registro', shown[0].o.data.url === './?acao=pesar' && shown[1].o.data.url === './?acao=registrar', shown.map(s => s.o.data.url));
+    janelas = [jan('forgex', 'https://x/treino-gym/'), jan('pontual', 'https://x/pontual/?acao=registrar')];
     hs.notificationclick({ notification: { close() {}, data: shown[0].o.data }, waitUntil: wu }); await pend;
     ok('service worker: com o app aberto, o toque no aviso de pesagem pede a pesagem', posted[0] && posted[0].acao === 'pesar', posted);
+    ok('service worker: o toque no aviso traz o Pontual, não outro app aberto do mesmo endereço', focou.join() === 'pontual' && !abriu.length, { focou, abriu });
+    janelas = [jan('forgex', 'https://x/treino-gym/')]; focou.length = 0;
+    hs.notificationclick({ notification: { close() {}, data: shown[1].o.data }, waitUntil: wu }); await pend;
+    ok('service worker: só com outro app aberto, o toque abre o Pontual', !focou.length && abriu.join() === './?acao=registrar', { focou, abriu });
+    hs.activate({ waitUntil: wu }); await pend;
+    ok('service worker: ao atualizar, apaga só as versões antigas do Pontual e não mexe nos outros apps', apagou.join() === 'pontual-core-v1,pontual-core-v6', apagou);
   }
 
   sec('Configuração inicial (primeiro uso)');
@@ -392,6 +402,57 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
   ok('e voltam de outro aparelho', ar.n === 'Bia' && ar.m === 'mounjaro' && ar.a === 'coxas' && ar.e === 4 && ar.g === 2.5 && ar.p === 0, ar);
   await d.ctx.close();
 
+  sec('2.1 · O corpo no formulário de aplicação');
+  const SOB = ['abd-1', 'abd-5', 'abd-3', 'abd-7'].map((z, i) => Object.assign(E('c' + i, new Date(T('2026-09-17T21:00:00-03:00') + i * 7 * DAY).toISOString(), 5), { zoneId: z }));
+  const corpo = p => p.evaluate(() => { const s = document.getElementById('fCorpoSvg'), g = document.getElementById('fSave'), on = s.querySelector('.fz-on'), pt = s.querySelector('.fz-pt'), z = document.getElementById('fZone').value, zz = zoneById(z);
+    return { cam: s.getAttribute('viewBox').split(' ').map(n => Math.round(+n)).join(' '), z, noLugar: !!on && +on.getAttribute('cx') === zz.cx && +on.getAttribute('cy') === zz.cy, x: g.dataset.x, y: g.dataset.y, ponto: pt ? pt.getAttribute('cx') + ' ' + pt.getAttribute('cy') : '', chips: document.getElementById('fAreas').hidden ? '' : document.getElementById('fAreas').textContent, outra: !document.getElementById('fOutraArea').hidden, info: document.getElementById('fZoneInfo').textContent, rotulo: s.getAttribute('aria-label') }; });
+  const toca = async (p, x, y) => { const c = await p.evaluate(([x, y]) => { const s = document.getElementById('fCorpoSvg'), r = s.getBoundingClientRect(), v = s.viewBox.baseVal; return [r.left + (x - v.x) / v.width * r.width, r.top + (y - v.y) / v.height * r.height]; }, [x, y]); await p.mouse.click(c[0], c[1]); await sleep(120); };
+  const abreForm = async p => { await p.click('#quickAdd'); await p.waitForSelector('#fCorpoSvg'); await sleep(1300); };
+  d = await dev(browser, seed(BASE_W, {}, SOB));
+  await abreForm(d.page); let k = await corpo(d.page); const sg = await d.page.evaluate(() => suggestZone().id);
+  ok('"Registrar aplicação" na Início mostra o corpo perto da barriga, com o ponto sugerido marcado', k.cam === '70 167 220 162' && k.z === sg && k.noLugar && !k.ponto && /^Sugerido · ainda não usado/.test(k.info), k);
+  ok('quem só usa a barriga não vê coxas nem braços, só "Foi em outra área?"', k.chips === '' && k.outra, k);
+  ok('cada ponto da barriga tem tamanho de dedo (44 px ou mais)', await d.page.evaluate(() => Array.from(document.querySelectorAll('#fPontos .fz-n')).length === 8 && Array.from(document.querySelectorAll('#fPontos ellipse[stroke]')).every(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })));
+  await toca(d.page, 147, 240); k = await corpo(d.page);
+  ok('tocar no corpo marca o ponto tocado, no lugar exato, e a lista de texto acompanha', k.z === 'abd-7' && k.noLugar && Math.abs(k.x - 147) < 1.2 && Math.abs(k.y - 240) < 1.2 && k.ponto === k.x + ' ' + k.y && /^Última vez aqui há 6 dias/.test(k.info) && /Marcado: Barriga 7/.test(k.rotulo), k);
+  await toca(d.page, 180, 236); const nada = await corpo(d.page);
+  ok('tocar no umbigo não muda nada', nada.z === 'abd-7' && nada.x === k.x, nada);
+  await toca(d.page, 168, 281); ok('entre dois pontos vale o mais perto do dedo', (await corpo(d.page)).z === 'abd-5');
+  await toca(d.page, 147, 240);
+  await d.page.click('#fOutraArea'); await sleep(100); await d.page.click('[data-fa="Coxa"]'); await sleep(700); k = await corpo(d.page);
+  ok('"Foi em outra área?" → Coxas: a câmera desce, já marca um ponto da coxa e avisa que é fora do rodízio', k.cam === '70 316 220 162' && /^cox-/.test(k.z) && k.noLugar && k.x === '' && /fora do seu rodízio/.test(k.info) && !k.outra && k.chips === 'BarrigaCoxasBraços', k);
+  await d.page.click('[data-fa="Barriga"]'); await sleep(700); k = await corpo(d.page);
+  ok('voltar para a Barriga devolve o ponto que estava marcado', k.cam === '70 167 220 162' && k.z === 'abd-7' && Math.abs(k.x - 147) < 1.2, k);
+  await d.page.selectOption('#fZone', 'bra-e'); await sleep(700); k = await corpo(d.page);
+  ok('escolher pela lista também funciona: o desenho vai para o braço', k.cam === '70 69 220 162' && k.z === 'bra-e' && k.noLugar && k.x === '', k);
+  await d.page.selectOption('#fZone', 'abd-3'); await sleep(700); await toca(d.page, 221, 230);
+  await d.page.click('#fSave'); await sleep(600);
+  const sv = await d.page.evaluate(() => { const e = lastEntry(); return { z: e.zoneId, x: e.x, y: e.y, id: e.id }; });
+  ok('salvar guarda o ponto e o lugar tocado', sv.z === 'abd-3' && Math.abs(sv.x - 221) < 1.2 && Math.abs(sv.y - 230) < 1.2, sv);
+  await d.page.evaluate(id => openEntry(db.entries.find(e => e.id === id), null, null), sv.id); await sleep(1300); k = await corpo(d.page);
+  ok('editar abre com o ponto no lugar em que foi salvo', k.z === 'abd-3' && k.ponto === sv.x + ' ' + sv.y && !/Sugerido/.test(k.info), k);
+  await d.page.click('#fSave'); await sleep(600);
+  ok('salvar a edição sem mexer não tira o ponto do lugar', await d.page.evaluate(s => { const e = db.entries.find(e => e.id === s.id); return e.zoneId === s.z && e.x === s.x && e.y === s.y; }, sv));
+  await go(d.page, 'mapa'); await d.page.evaluate(() => { const s = document.getElementById('bodyMap'); s.scrollIntoView({ block: 'center' }); }); await sleep(250);
+  const mp = await d.page.evaluate(() => { const r = document.getElementById('bodyMap').getBoundingClientRect(); return [r.left + 210 / 360 * r.width, r.top + 262 / 560 * r.height]; });
+  await d.page.mouse.click(mp[0], mp[1]); await sleep(250); await d.page.click('#ziAdd'); await sleep(1300); k = await corpo(d.page);
+  ok('tocar no mapa e "Registrar aqui" abre com aquele ponto marcado', k.z === 'abd-4' && Math.abs(k.x - 210) < 1.5 && Math.abs(k.y - 262) < 1.5 && k.ponto !== '', k);
+  ok('sem erros de JavaScript', !d.errs.length, d.errs); await d.ctx.close();
+  d = await dev(browser, seed(BASE_W, { areas: 'barriga,coxas' }, SOB), { calm: true });
+  await d.page.click('#quickAdd'); await d.page.waitForSelector('#fCorpoSvg'); await sleep(60); k = await corpo(d.page);
+  ok('duas áreas no rodízio: aparecem as duas e a sugestão abre na área certa', k.chips === 'BarrigaCoxas' && k.outra && k.noLugar, k);
+  ok('com "reduzir movimento" ligado, abre direto na área, sem animação', k.cam !== '-208 -3 776 571' && /^70 (167|316) 220 162$/.test(k.cam), k.cam);
+  await d.ctx.close();
+  d = await dev(browser, seed(BASE_W, {}, SOB), { vp: { width: 320, height: 568 } });
+  ok('Início: miniatura do corpo com o ponto sugerido em destaque', await d.page.evaluate(() => { const z = suggestZone(), on = document.querySelector('#heroMini .mc-on'); return +on.getAttribute('cx') === z.cx && +on.getAttribute('cy') === z.cy && document.querySelectorAll('#heroMini .mc-p').length === 7; }));
+  await abreForm(d.page);
+  ok('320×568: o corpo inteiro da área e o botão Salvar aparecem juntos, sem rolar', await d.page.evaluate(() => { const c = document.getElementById('fCorpo').getBoundingClientRect(), s = document.getElementById('fSave').getBoundingClientRect(); return c.top > 0 && c.bottom < s.top && s.bottom <= innerHeight; }));
+  await d.page.evaluate(() => closeSheet()); await sleep(350);
+  await go(d.page, 'mapa');
+  const cal = await d.page.evaluate(() => { const c = document.getElementById('calCard').getBoundingClientRect(); return { cartao: c.right, coluna: Math.max(...Array.from(document.querySelectorAll('#calCard .cal-d')).map(x => x.getBoundingClientRect().right)) }; });
+  ok('320 px: as sete colunas do calendário cabem dentro do cartão', cal.coluna <= cal.cartao - 8, cal);
+  await d.ctx.close();
+
   sec('Acessibilidade');
   for (const tema of ['light', 'dark']) {
     d = await dev(browser, seed(BASE_W, { goalKg: 86, heightCm: 175, theme: tema }, sd));
@@ -407,6 +468,8 @@ const sheetOpen = p => p.evaluate(() => document.body.classList.contains('sheet-
         ok('[' + tema + '/' + v + '] axe: nenhuma falha de WCAG 2.1 AA (contraste, rótulos, papéis)', !r.length, r);
       }
     }
+    await go(d.page, 'hoje'); await d.page.click('#quickAdd'); await d.page.waitForSelector('#fCorpoSvg'); await sleep(1300); await d.page.click('#fOutraArea'); await sleep(200);
+    if (AXE) { const r = await d.page.evaluate(async () => (await axe.run(document.getElementById('sheet'), { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(x => x.id + ' (' + x.nodes.length + '): ' + x.nodes.slice(0, 3).map(n => n.target[0]).join(' | '))); ok('[' + tema + '] axe: formulário de aplicação com o corpo sem falhas', !r.length, r); }
     await d.ctx.close();
   }
   if (!AXE) console.log('(axe-core não instalado: auditoria WCAG pulada)');

@@ -1022,6 +1022,51 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
   .hs-c small{font-size:10.5px}
   .hl-t{font-size:25px}
 }
+
+/* ============================================================
+   2.1 — o corpo também no formulário e no cartão da Início
+   ============================================================ */
+[data-theme="dark"]{--skin-line:rgba(236,237,246,.34)}   /* a 2.0 tinha deixado o contorno escuro no tema escuro */
+.c-pele{fill:var(--skin-solid)}
+.c-short{fill:#CFCBE6}
+[data-theme="dark"] .c-short{fill:#3B3F63}
+.flocal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;margin-bottom:8px}
+.field .flocal-h .eyebrow{margin:0}
+.flocal-h .linkbtn{font-size:12.5px;padding:4px 0;position:relative}
+.flocal-h .linkbtn::after{content:"";position:absolute;left:-8px;right:-8px;top:-10px;bottom:-10px}
+.fareas{margin-bottom:10px}
+.fcorpo{position:relative;max-width:440px;margin:0 auto 10px;border-radius:20px;background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);overflow:hidden;
+  touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.fcorpo svg{display:block;width:100%;height:auto;aspect-ratio:220/162}
+.fcorpo .lado{position:absolute;bottom:9px;font-size:11px;line-height:1.2;font-weight:600;color:var(--muted);pointer-events:none}
+.fcorpo .lado.d{left:12px}
+.fcorpo .lado.e{right:12px;text-align:right}
+.fcorpo[data-a="Braço"] .lado{bottom:auto;top:9px}
+.fz-n{font:700 11.5px 'Archivo',system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.fz-halo{fill:rgba(var(--violet-rgb),.2)}
+.fz-on{fill:var(--mark);stroke:var(--violet-btn);stroke-width:2.6}
+.fz-pt{fill:var(--violet-btn);stroke:#fff;stroke-width:1.6}
+.fz-ok{fill:none;stroke:#15162B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fz-sug{fill:none;stroke:var(--violet);stroke-width:1.6;stroke-dasharray:4 3}
+.finfo{margin:8px 2px 0;line-height:1.5}
+#fZone{padding-right:40px;background-repeat:no-repeat;background-position:right 14px center;background-size:16px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23787B93' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.finfo b{color:var(--violet)}
+/* miniatura do corpo no cartão da próxima aplicação */
+.hs-map{width:62px;height:62px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.13)}
+.hs-map svg{display:block;width:100%;height:100%}
+.hs-map .mc-fig{opacity:.3}
+.hs-map .c-pele{fill:#fff}
+.hs-map .c-short{fill:#A79CFF}
+.hs-map .mc-p{fill:rgba(255,255,255,.42)}
+.hs-map .mc-h{fill:rgba(207,224,53,.32)}
+.hs-map .mc-on{fill:#CFE035}
+@media (max-width:379px){.hs-map{width:52px;height:52px;border-radius:14px}.hero-sug{gap:9px}}
+/* celular estreito: as sete colunas do calendário cabem no cartão */
+.cal-g{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-d{aspect-ratio:auto;min-width:0;min-height:0;height:clamp(38px,11.6vw,46px)}
+/* no tema escuro, o ícone de data e as listas nativas também ficam escuros */
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -1090,7 +1135,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
           </div>
         </div>
         <div class="hero-sug">
-          <span class="hs-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.8a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.3" r="2.3"/></svg></span>
+          <span class="hs-ic hs-map" id="heroMini"></span>
           <span class="hs-t"><small>Local sugerido</small><b id="suggestName">–</b><span id="suggestWhy"></span></span>
           <button class="hs-go" type="button" data-tabgo="mapa" aria-label="Ver o local no mapa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
@@ -1159,20 +1204,7 @@ button.tile{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
         <div class="map-stage">
           <svg id="bodyMap" viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg" role="img"
                aria-label="Mapa do corpo com as áreas de aplicação">
-            <g id="figure" fill="var(--skin-solid)" stroke="var(--skin-solid)" stroke-width="1"
-               stroke-linecap="round">
-              <circle cx="180" cy="48" r="24"/>
-              <rect x="170" y="66" width="20" height="20" rx="8"/>
-              <path d="M180,74 C206,74 228,80 236,94 C243,106 240,150 236,196
-                       C232,240 234,296 238,320 C240,330 234,336 226,336
-                       L134,336 C126,336 120,330 122,320
-                       C126,296 128,240 124,196 C120,150 117,106 124,94
-                       C132,80 154,74 180,74 Z"/>
-              <path d="M126,110 C112,140 106,190 104,248" fill="none" stroke-width="30"/>
-              <path d="M234,110 C248,140 254,190 256,248" fill="none" stroke-width="30"/>
-              <path d="M154,330 C152,390 150,450 148,522" fill="none" stroke-width="50"/>
-              <path d="M206,330 C208,390 210,450 212,522" fill="none" stroke-width="50"/>
-            </g>
+            <g id="figure"><ellipse class="c-pele" cx="180" cy="50" rx="21" ry="26"/><path class="c-pele" d="M169 66h22v20h-22z"/><path class="c-pele" d="M180 78L170 74C170 84 169 89 160 93C150 97 138 98 129 101C114 106 106 118 104 136C102 158 98 180 93 204C88 228 84 248 81 270C78 286 77 297 83 302C90 306 96 298 98 286C101 264 107 242 112 218C118 192 125 174 129 154C131 176 127 196 125 216C122 240 121 262 121 286C120 306 119 326 121 346C123 380 128 408 132 440C129 466 132 496 139 526C139 536 131 543 131 549C132 554 146 555 156 553C160 551 160 542 159 530C161 500 167 470 166 442C170 408 176 380 179 348L180 346L181 348C184 380 190 408 194 442C193 470 199 500 201 530C200 542 200 551 204 553C214 555 228 554 229 549C229 543 221 536 221 526C228 496 231 466 228 440C232 408 237 380 239 346C241 326 240 306 239 286C239 262 238 240 235 216C233 196 229 176 231 154C235 174 242 192 248 218C253 242 259 264 262 286C264 298 270 306 277 302C283 297 282 286 279 270C276 248 272 228 267 204C262 180 258 158 256 136C254 118 246 106 231 101C222 98 210 97 200 93C191 89 190 84 190 74L180 78Z"/><path class="c-short" d="M121.3 303C140 309 220 309 238.7 303C240 318 240.6 332 239.4 347C222 353 200 353 184.5 349C182 343 178 343 175.5 349C160 353 138 353 120.6 347C119.4 332 120 318 121.3 303Z"/></g>
             <!-- anel guia do relógio -->
             <ellipse cx="180" cy="236" rx="38" ry="45" fill="none" stroke="var(--skin-line)"
                      stroke-width="1" stroke-dasharray="1 5" opacity=".8"/>
@@ -1716,6 +1748,7 @@ function renderHoje(){
 
   const sz = suggestZone(), lu = lastUse(sz.id);
   document.getElementById("suggestName").textContent = sz.n;
+  document.getElementById("heroMini").innerHTML = miniCorpo(sz);
   document.getElementById("suggestWhy").textContent = (lu
     ? "O ponto com mais descanso " + (areasOn().length < AREAS.length ? areasEm() : "entre as suas áreas") + " · última vez " + agoText(lu)
     : "Ponto ainda não usado " + (areasOn().length < AREAS.length ? areasEm() : "no rodízio")) + ".";
@@ -1901,10 +1934,9 @@ function entryForm(entry, zoneId, pos){
   const feels = isEdit ? (entry.feelings || []) : [];
 
   return '<h2 id="sheetTitle">' + (isEdit ? "Editar aplicação" : "Registrar aplicação") + '</h2>' +
-  '<p class="sub">' + (isEdit ? "Ajuste o que precisar." : "Confira o local e salve.") + '</p>' +
+  '<p class="sub">' + (isEdit ? "Ajuste o que precisar." : (!pos && z.id === suggestZone().id ? "Toque no corpo para trocar o ponto sugerido." : "Confira o ponto e salve.")) + '</p>' +
 
-  '<div class="field"><label class="eyebrow" for="fZone">Local</label>' +
-  '<select id="fZone">' + zonaOpcoes(z.id) + '</select></div>' +
+  campoLocal(z.id) +
 
   '<div class="field"><label class="eyebrow" for="fWhen">Data e hora</label>' +
   '<input type="datetime-local" id="fWhen" value="' + localISO(when) + '"></div>' +
@@ -1932,7 +1964,7 @@ function entryForm(entry, zoneId, pos){
   '<div class="field"><label class="eyebrow" for="fNote">Observações</label>' +
   '<textarea id="fNote" maxlength="1000" placeholder="Qualquer coisa que valha lembrar na próxima.">' + esc(isEdit ? (entry.note||"") : "") + '</textarea></div>' +
 
-  '<div class="sheet-actions">' +
+  '<div class="sheet-actions sticky">' +
   (isEdit ? '<button class="btn btn-danger" id="fDel">Excluir</button>' : '<button class="btn btn-ghost" id="fCancel">Cancelar</button>') +
   '<button class="btn btn-primary" id="fSave" data-id="' + (isEdit ? entry.id : "") + '" ' +
   'data-x="' + (pos ? pos.x : (isEdit ? entry.x : "")) + '" data-y="' + (pos ? pos.y : (isEdit ? entry.y : "")) + '">Salvar</button>' +
@@ -1942,6 +1974,7 @@ function entryForm(entry, zoneId, pos){
 function openEntry(entry, zoneId, pos){
   openSheet(entryForm(entry, zoneId, pos));
   const body = document.getElementById("sheetBody");
+  ligaCorpo(body, entry, pos);
   function paintCalc(){
     const fc = body.querySelector("#fCalc"); if (!fc) return;
     const dEl = body.querySelector('#fDoses [data-d][aria-pressed="true"]');
@@ -2031,15 +2064,7 @@ document.getElementById("bodyMap").addEventListener("click", ev => {
   const svg = ev.currentTarget, r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
   const x = (ev.clientX - r.left) / r.width * vb.width;
   const y = (ev.clientY - r.top) / r.height * vb.height;
-  let hit = ZONES.find(z => inZone(z, x, y, 3));
-  if (!hit) {
-    let best = null, bd = 22;
-    ZONES.forEach(z => {
-      const d = Math.hypot(x - z.cx, y - z.cy) - Math.max(z.rx, z.ry);
-      if (d < bd) { bd = d; best = z; }
-    });
-    hit = best;
-  }
+  const hit = zonaPerto(x, y);
   if (!hit) { selectedZone = null; renderMapa(); return; }
   svg._pos = clampToZone(hit, x, y);
   selectedZone = hit.id; buzz(8); renderMapa();
@@ -2664,7 +2689,7 @@ window.addEventListener("online", () => { if (Cloud.signedIn()) Cloud.sync("onli
 /* =====================================================
    12. DATA PREVISTA, LEMBRETES, VOLUME DA DOSE, PONTUALIDADE
    ===================================================== */
-const APP_VERSION = '2026.12.22.1'; /*v*/
+const APP_VERSION = '2026.12.28.1'; /*v*/
 const dayStart = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 const calDays = ts => Math.round((dayStart(ts) - dayStart(Date.now())) / DAY);     // 0 = hoje, 1 = amanhã, -1 = ontem
 const pad2 = n => String(n).padStart(2, "0");
@@ -5355,6 +5380,94 @@ function estoqueAviso(){
   const E = estoqueInfo(); if (!E) return "";
   if (E.tipo === "doses") return E.left <= 0 ? " · estoque zerado" : (E.left === 1 ? " · resta 1 dose" : "");
   return E.dias <= 3 ? " · estoque para " + E.dias + (E.dias === 1 ? " dia" : " dias") : "";
+}
+
+/* ---------- o corpo dentro do formulário ----------
+   o mesmo desenho e os mesmos pontos do mapa. A "câmera" (viewBox) chega perto da área em uso,
+   então cada ponto fica do tamanho do dedo; a lista de texto continua embaixo e anda junto. */
+const CAM = { "Barriga": [70, 167, 220, 162], "Coxa": [70, 316, 220, 162], "Braço": [70, 69, 220, 162], tudo: [-208, -3, 776, 571] };
+const corpoSvg = () => document.getElementById("figure").innerHTML;
+const UMBIGO = '<circle cx="180" cy="236" r="3.8" fill="none" stroke="var(--skin-line)" stroke-width="1.6"/>';
+const menosMov = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* o ponto tocado é o mais perto do dedo; null quando o toque foi longe de todos (no umbigo, por exemplo) */
+function zonaPerto(x, y, L){
+  let best = null, bd = Infinity;
+  (L || ZONES).forEach(z => {
+    const dx = x - z.cx, dy = y - z.cy, d = Math.hypot(dx / z.rx, dy / z.ry), fora = d ? Math.hypot(dx, dy) * (1 - 1 / d) : -99;
+    if (fora < bd) { bd = fora; best = z; }
+  });
+  return bd < 22 ? best : null;
+}
+function camera(svg, alvo, ms){
+  const v = svg.viewBox.baseVal, a = [v.x, v.y, v.width, v.height], b = CAM[alvo], poe = q => svg.setAttribute("viewBox", q.map(n => n.toFixed(2)).join(" "));
+  cancelAnimationFrame(svg._raf);
+  if (!ms || menosMov()) { poe(b); return; }
+  let t0 = 0;
+  const passo = now => {
+    if (!t0) t0 = now;
+    const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+    const w = a[2] * Math.pow(b[2] / a[2], e), h = w * b[3] / b[2], k = Math.abs(a[2] - b[2]) < 1 ? e : (a[2] - w) / (a[2] - b[2]);
+    const cx = a[0] + a[2] / 2, cy = a[1] + a[3] / 2, dx = b[0] + b[2] / 2 - cx, dy = b[1] + b[3] / 2 - cy;
+    if (t < 1) { poe([cx + dx * k - w / 2, cy + dy * k - h / 2, w, h]); svg._raf = requestAnimationFrame(passo); } else poe(b);
+  };
+  svg._raf = requestAnimationFrame(passo);
+}
+function campoLocal(zid){
+  return '<div class="field" id="fLocal"><div class="flocal-h"><label class="eyebrow" for="fZone">Local da aplicação</label><button type="button" class="linkbtn" id="fOutraArea" hidden>Foi em outra área?</button></div>' +
+    '<div class="chips fareas" id="fAreas" role="group" aria-label="Área do corpo" hidden></div>' +
+    '<div class="fcorpo" id="fCorpo"><svg id="fCorpoSvg" viewBox="' + CAM.tudo.join(" ") + '" role="img" aria-label="Desenho do corpo com os pontos de aplicação"><g>' + corpoSvg() + '</g>' + UMBIGO + '<g id="fPontos"></g></svg>' +
+      '<span class="lado d" aria-hidden="true">seu lado<br>direito</span><span class="lado e" aria-hidden="true">seu lado<br>esquerdo</span></div>' +
+    '<select id="fZone" aria-describedby="fZoneInfo">' + zonaOpcoes(zid) + '</select><p class="note finfo" id="fZoneInfo" aria-live="polite"></p></div>';
+}
+/* liga o desenho, as áreas e a lista; a posição tocada vai para o botão Salvar (data-x / data-y) */
+function ligaCorpo(body, entry, pos0){
+  const box = body.querySelector("#fCorpo"), svg = body.querySelector("#fCorpoSvg"), lista = body.querySelector("#fZone"), salvar = body.querySelector("#fSave"), chips = body.querySelector("#fAreas"), outra = body.querySelector("#fOutraArea");
+  const sug = entry ? "" : suggestZone().id, visto = {};
+  let sel = lista.value, pos = pos0 || (entry && !isNaN(entry.x) && !isNaN(entry.y) ? { x: entry.x, y: entry.y } : null), area = zoneById(sel).g, todas = false;
+  const pinta = () => {
+    body.querySelector("#fPontos").innerHTML = ZONES.filter(z => z.g === area).map(z => {
+      const a = zoneAlpha(z.id) * .55, el = (m, at) => '<ellipse cx="' + z.cx + '" cy="' + z.cy + '" rx="' + (z.rx + m) + '" ry="' + (z.ry + m) + '" ' + at + '/>';
+      const nro = cor => z.k ? '<text class="fz-n" x="' + z.cx + '" y="' + (z.cy + 4.1) + '" fill="' + cor + '">' + z.k + '</text>' : "";
+      if (z.id === sel) return el(5.5, 'class="fz-halo"') + el(1, 'class="fz-on"') + (pos ? '<circle class="fz-pt" cx="' + pos.x + '" cy="' + pos.y + '" r="4.6"/>' : (nro("#15162B") || '<path class="fz-ok" d="M' + (z.cx - 6) + ' ' + z.cy + 'l4.2 4.4 7.8-8.8"/>'));
+      return el(0, 'fill="var(--card)"') + el(0, 'fill="' + (a ? 'rgba(var(--violet-rgb),' + a.toFixed(2) + ')' : 'var(--green-wash)') + '" stroke="var(--skin-line)" stroke-width="1.1"') + (z.id === sug ? el(3.6, 'class="fz-sug"') : "") + nro("var(--ink)");
+    }).join("");
+    const z = zoneById(sel), us = db.entries.filter(e => e.zoneId === sel && !(entry && e.id === entry.id)).map(e => e.ts), lu = us.length ? Math.max(...us) : 0;
+    const uso = (lu ? "última vez aqui " + agoText(lu) : "ainda não usado") + (zoneOn(sel) ? "" : " · fora do seu rodízio");
+    body.querySelector("#fZoneInfo").innerHTML = (sel === sug ? "<b>Sugerido</b> · " + uso : cap(uso)) + (ZONES.some(o => o.g === area && lastUse(o.id)) ? "<br>Quanto mais roxo o ponto, mais recente foi o uso." : "");
+    svg.setAttribute("aria-label", "Desenho do corpo com os pontos de aplicação. Marcado: " + z.n + ". A lista abaixo faz a mesma escolha.");
+    box.dataset.a = area;
+    const on = areasOn(), vis = AREAS.filter(a => todas || on.includes(a.id) || a.g === area);
+    chips.hidden = vis.length < 2; outra.hidden = vis.length === AREAS.length;
+    chips.innerHTML = vis.map(a => '<button type="button" class="chip v" data-fa="' + a.g + '" aria-pressed="' + (a.g === area) + '">' + a.n + '</button>').join("");
+  };
+  const escolhe = (id, p) => {
+    const era = area; sel = id; pos = p || null; area = zoneById(id).g; visto[area] = { id, pos };
+    lista.value = id; salvar.dataset.x = pos ? pos.x : ""; salvar.dataset.y = pos ? pos.y : "";
+    pinta(); if (area !== era) camera(svg, area, 420);
+  };
+  box.addEventListener("click", ev => {
+    const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal, x = v.x + (ev.clientX - r.left) / r.width * v.width, y = v.y + (ev.clientY - r.top) / r.height * v.height;
+    const z = zonaPerto(x, y, ZONES.filter(o => o.g === area)); if (!z) return;
+    const p = clampToZone(z, x, y); buzz(8); escolhe(z.id, { x: +p.x.toFixed(1), y: +p.y.toFixed(1) });
+  });
+  lista.addEventListener("change", () => escolhe(lista.value, null));
+  chips.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-fa]"); if (!b || b.dataset.fa === area) return;
+    const g = b.dataset.fa, v = visto[g];                                   // volta ao que estava marcado nessa área; senão, o ponto dela com mais descanso
+    if (v) escolhe(v.id, v.pos); else escolhe(ZONES.filter(z => z.g === g).map(z => ({ z, t: lastUse(z.id) || 0 })).sort((a, c) => a.t - c.t)[0].z.id, null);
+    const nb = chips.querySelector('[data-fa="' + g + '"]'); if (nb) nb.focus({ preventScroll: true });
+  });
+  outra.addEventListener("click", () => { todas = true; pinta(); const n = chips.querySelector('[aria-pressed="false"]'); if (n) n.focus({ preventScroll: true }); });
+  visto[area] = { id: sel, pos }; pinta();
+  // abre mostrando o corpo inteiro e chega perto da área: dá para ver onde é antes de ver o detalhe
+  if (menosMov()) camera(svg, area, 0); else setTimeout(() => { if (svg.isConnected) camera(svg, area, 620); }, 200);
+}
+/* miniatura para o cartão da Início: só a área, com o ponto sugerido em destaque */
+const MINI = { "Barriga": [106, 162, 148], "Coxa": [106, 320, 148], "Braço": [84, 72, 192] };
+function miniCorpo(z){
+  const m = MINI[z.g], el = (o, r, c) => '<ellipse class="' + c + '" cx="' + o.cx + '" cy="' + o.cy + '" rx="' + (o.rx + r) + '" ry="' + (o.ry + r) + '"/>';
+  return '<svg viewBox="' + m[0] + ' ' + m[1] + ' ' + m[2] + ' ' + m[2] + '" aria-hidden="true"><g class="mc-fig">' + corpoSvg() + '</g>' +
+    ZONES.filter(o => o.g === z.g && o.id !== z.id).map(o => el(o, -4, "mc-p")).join("") + el(z, 5, "mc-h") + el(z, -1, "mc-on") + '</svg>';
 }
 
 /* ---------- folhas: medicamento, estoque, registro do dia e o botão + ---------- */

@@ -2,8 +2,10 @@
    • abre o app sem internet (a página fica guardada no aparelho);
    • quando há internet, a página vem sempre da rede (atualizações chegam sozinhas);
    • Firebase e APIs do Google nunca passam por aqui: login e sincronização vão direto à rede;
-   • mostra os avisos de lembrete e abre o app quando a pessoa toca neles. */
-const CORE = 'pontual-core-v6';
+   • mostra os avisos de lembrete e abre o app quando a pessoa toca neles;
+   • outros apps moram neste mesmo endereço (chrismello0211.github.io) e o navegador guarda os arquivos de
+     todos numa lista só: aqui só se apaga o que começa com "pontual-" e só se abre janela do Pontual. */
+const CORE = 'pontual-core-v7';
 const FONT = 'pontual-fonts-v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -18,7 +20,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CORE && k !== FONT) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('pontual-') && k !== CORE && k !== FONT) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -77,6 +79,7 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of all) {
+      if (!c.url.startsWith(self.registration.scope)) continue;           // janela de outro app do mesmo endereço
       if ('focus' in c) { await c.focus(); c.postMessage({ tipo: 'acao', acao: /acao=pesar/.test(url) ? 'pesar' : 'registrar' }); return; }
     }
     await self.clients.openWindow(url);
